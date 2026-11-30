@@ -10,7 +10,8 @@ logcat 响应段一律跳过（单条 4000 字符截断是万恶之源），
 砍掉的东西：响应捕获状态机、orphan 错配缓存、截断判定、括号配平、
             历史画像分级、重放/捕获一致性比对、自动认证（重放只用捕获到的请求头，无需全局 token）
 
-安全性保留：副作用接口（解锁/退款/注销/登录）依旧绝不重放，只展示请求。
+安全性（2026-11-30 按用户要求解除）：副作用接口（解锁/退款/注销/登录）同样重放，
+重放=再执行一次真实操作（后端一般返回"已处理"类错误码），UI 会标注接口语义。
 
 用法：
   python devtools/api_tool_lite.py                 # 启动抓包 + DevTools 界面（默认端口 8766）
@@ -20,7 +21,7 @@ logcat 响应段一律跳过（单条 4000 字符截断是万恶之源），
 
 参数：
   -s, --device   指定 ADB 设备 ID（多设备并行；单设备自动检测）
-  --hide         隐藏轮询接口（默认隐藏 8 个高频接口；--hide 不带值=全显示）
+  --hide         隐藏轮询接口（默认隐藏 6 个高频接口；--hide 不带值=全显示）
   --restart      抓包前强制重启 App
   --pkg          指定 App 包名（默认自动检测国内/海外版）
   --port         HTML 界面端口（默认 8766，可与完整版 8765 同时跑）
@@ -168,12 +169,16 @@ def process_line(content, device_id, buf, q, hide_list):
     if cleaned.startswith("Authorization:"):
         m2 = re.search(r'Authorization:\s*(.+)$', cleaned)
         if m2:
-            buf["req_headers"]["Authorization"] = m2.group(1).strip()
+            tok = m2.group(1).strip()
+            buf["req_headers"]["Authorization"] = tok
+            _server.update_latest_auth(device_id, 'token', tok)  # 重放 401 兜底用
         return
     if cleaned.startswith("refresh_token:"):
         m2 = re.search(r'refresh_token:\s*(.+)$', cleaned)
         if m2:
-            buf["req_headers"]["refresh_token"] = m2.group(1).strip()
+            rt = m2.group(1).strip()
+            buf["req_headers"]["refresh_token"] = rt
+            _server.update_latest_auth(device_id, 'refresh', rt)
         return
     if cleaned.startswith("data:"):
         buf["in_data"] = True
@@ -227,7 +232,7 @@ def cmd_lite(args):
         cprint(f"额外重放白名单: {', '.join(extra_allow)}", Colors.CYAN)
 
     cprint(f"精简抓包（纯重放）| 设备: {', '.join(devices)}", Colors.CYAN, bold=True)
-    cprint("浏览器响应全部来自 Python 二次请求；副作用接口只展示请求、绝不重放", Colors.CYAN)
+    cprint("浏览器响应全部来自 Python 二次请求；重放闸门已解除（副作用接口也重放，备注标注'再执行一次真实操作'）", Colors.CYAN)
     if hide_list:
         cprint(f"已隐藏接口: {', '.join(hide_list)}", Colors.DIM)
     cprint("Ctrl+C 停止", Colors.DIM)
@@ -278,7 +283,9 @@ def cmd_lite(args):
             return
 
         allow, why = replay_policy(path, env)
-        py = _fetch_full_response(uri, method, rec["data_str"], req_headers=rec["req_headers"]) if allow else None
+        py = _fetch_full_response(uri, method, rec["data_str"],
+                                  req_headers=rec["req_headers"],
+                                  device_id=rec["device_id"]) if allow else None
         py_ok = bool(py) and py.get("error") is None
 
         if py_ok:
@@ -539,13 +546,12 @@ def main():
     parser.add_argument("--hide", nargs="*", default=[
         "/mobile/getUserBoxStatus",
         "/mp/user/info",
-        "/mp/rank/clubList",
-        "/mp/rank/userBreakRank",
         "/mp/record/deviceOnlineInfo",
         "/mp/record/opponentStatistics",
         "/mp/record/simpleStatics",
         "/mp/coupon/checkEligibility",
-    ], help="隐藏接口（--hide 不带值=全部显示）")
+    ], help="隐藏接口（默认6个轮询接口；--hide 不带值=全部显示）"
+             "（2026-11-30: 排行页 clubList/userBreakRank 已从默认隐藏移除）")
     parser.add_argument("--restart", action="store_true", help="抓包前强制重启 App")
     parser.add_argument("--pkg", default=None, help="指定 App 包名")
     parser.add_argument("--port", type=int, default=8766, help="HTML 界面端口（默认 8766）")

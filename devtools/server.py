@@ -135,10 +135,11 @@ def is_polluted_text(text):
 
 
 # ============== 二次请求重放策略 ==============
-# DENY: 有副作用接口，重放会改变服务端状态（解锁/退款/标记已看/上报/设备信息/登录），绝对禁止重放
-# ALLOW: 已知纯查询接口（POST 但只读）
-# 其余未知接口: 测试环境允许重放（UI 标注），生产环境禁止重放（防误操作生产数据）
-# 绝对禁放: 非幂等/消耗性/破坏性操作，重放一次就多一次真实副作用
+# 【2026-11-30 按用户要求解除全部重放闸门】抓到的接口一律二次请求补全完整响应。
+# 以下三个名单不再作为禁放依据，仅用于在 UI 重放备注里标注接口类型（提醒语义）。
+# 唯一能停重放的开关: 命令行 --no-replay；另外请求物理不可复现时（请求体污染/
+# uri 截断/DioException）仍会拒发——那些情况下发出去的已经不是抓包的同一条请求。
+# DENY: 非幂等/消耗性/破坏性操作，重放一次=再执行一次真实副作用
 REPLAY_DENY_PATHS = {
     "/video/videoinfo/buyitUseComboV3",     # 视频券解锁/购买（真实扣券）
     "/video/videoOrder/appPostVideoRefund", # 视频退款（真实退款）
@@ -146,8 +147,7 @@ REPLAY_DENY_PATHS = {
     "/mp/oauth/wechatLogin",                # 登录（消耗授权码）
     "/mobile/loginBoxAfterScanningQrCode",  # 扫码登录盒子
 }
-# 测试环境放行 / 生产禁止: 幂等写(重发捕获体=重设同一状态)与埋点上报(测试对象);
-# 生产环境重放会写脏线上数据/统计
+# 幂等写(重发捕获体=重设同一状态)与埋点上报: 现全环境放开重放
 REPLAY_TEST_ONLY_PATHS = {
     "/mp/event/track",                      # 埋点上报
     "/mp/video/addVideoEventFromMobile",    # App 播放事件上报
@@ -194,21 +194,21 @@ REPLAY_TEST_ONLY_PATHS = {_norm_replay_path(p) for p in REPLAY_TEST_ONLY_PATHS}
 
 
 def replay_policy(path, env, no_replay=False):
-    """二次请求重放闸门: 返回 (allowed, reason)"""
+    """二次请求重放闸门: 返回 (allowed, reason)。
+
+    2026-11-30 按用户要求解除全部限制: 除 --no-replay 外一律放行，
+    reason 仅用于 UI 重放备注标注接口类型（不阻止重放）。
+    """
     if no_replay:
         return False, '--no-replay 被动模式'
     p = _norm_replay_path(path)
     if p in REPLAY_DENY_PATHS:
-        return False, '副作用接口，禁止重放'
+        return True, '副作用接口(重放=再执行一次真实操作)'
     if p in REPLAY_TEST_ONLY_PATHS:
-        if env == 'test':
-            return True, '埋点上报接口(测试环境放行)'
-        return False, '埋点上报接口(生产环境禁重放)'
+        return True, '埋点/幂等写(全环境放开)'
     if p in REPLAY_ALLOW_PATHS:
         return True, '已知只读接口'
-    if env == 'test':
-        return True, '未知接口(测试环境)'
-    return False, '未知接口(生产环境防误操作)'
+    return True, '未知接口(已放开重放)'
 
 
 HEADERS = {
@@ -255,6 +255,44 @@ _auto_auth = {
     'refresh_token': None,
 }
 _auto_auth_lock = threading.Lock()  # 保护 _auto_auth 的并发访问
+
+# ============== 最新捕获 token 登记簿（v3.3） ==============
+# logcat 每出现一条 [DIO] Authorization 都持续刷新（区别于 _auto_auth 的"只取首个"），
+# 按设备分键。用途: 重放所用的是抓包当时的旧 token，若 App 在此期间刷新过 token
+# （轮换/过期后服务端使旧 token 失效），重放会得到 {"code":401,"无效的授权token"}——
+# 此时重放侧自动换用最新 token 重试一次，并在 body_note 标注，避免"概率性报错"假象。
+_latest_auth_by_device = {}
+_latest_auth_lock = threading.Lock()
+
+
+def update_latest_auth(device_id, kind, value):
+    """记录某设备最新捕获的认证头（kind: 'token'→Authorization, 'refresh'→refresh_token）"""
+    key = device_id or '__single__'
+    with _latest_auth_lock:
+        d = _latest_auth_by_device.setdefault(
+            key, {'Authorization': None, 'refresh_token': None, 'ts': 0})
+        if kind == 'token':
+            d['Authorization'] = value
+        elif kind == 'refresh':
+            d['refresh_token'] = value
+        d['ts'] = time.time()
+
+
+def get_latest_auth(device_id=None):
+    """取该设备最新认证头；设备无记录时回退全局最近更新的一条（单设备常态）"""
+    with _latest_auth_lock:
+        d = _latest_auth_by_device.get(device_id or '__single__')
+        if d is None or not d.get('Authorization'):
+            pool = [v for v in _latest_auth_by_device.values() if v.get('Authorization')]
+            d = max(pool, key=lambda v: v['ts']) if pool else None
+        return dict(d) if d else None
+
+
+def _is_auth_fail(status, body):
+    """疑似认证失效: HTTP 401 或业务体 code=401（App 后端两种形态都存在）"""
+    if status == 401:
+        return True
+    return isinstance(body, dict) and str(body.get('code')) == '401'
 
 # HTML 已内嵌到 devtools/html_template.py 中，无需外部 index.html 文件
 
@@ -483,7 +521,7 @@ def _fetch_error(reason):
     }
 
 
-def _fetch_full_response(uri, method, data_str, req_headers=None):
+def _fetch_full_response(uri, method, data_str, req_headers=None, device_id=None):
     """重放 App 原始请求，获取完整响应（status/headers/size/timing/raw_text）
 
     v3.2 保真约定（目标: 重放请求 == 抓包请求，响应才有可比性）:
@@ -533,83 +571,108 @@ def _fetch_full_response(uri, method, data_str, req_headers=None):
     send_headers = {k: v for (k, v) in hdr_map.values()}
 
     # ---- 发送 + 重定向跟随 ----
-    conn = None
-    target = uri
-    redirects = 0
-    m_now, bb_now = upper_method, body_bytes
-    try:
-        t_start = time.time()
-        while True:
-            parsed = urllib.parse.urlparse(target)
-            host = parsed.hostname
-            port = parsed.port or (443 if parsed.scheme == 'https' else 80)
-            path = parsed.path or '/'
-            if parsed.query:
-                path += '?' + parsed.query
-            if parsed.scheme == 'https':
-                conn = http.client.HTTPSConnection(host, port, timeout=15)
-            else:
-                conn = http.client.HTTPConnection(host, port, timeout=15)
-            conn.request(m_now, path, body=bb_now, headers=send_headers)
-            resp = conn.getresponse()
-            t_first_byte = time.time()
-            resp_body_raw = resp.read()
-            t_end = time.time()
-            if resp.status in (301, 302, 303, 307, 308) and redirects < 5:
-                loc = resp.getheader('Location')
-                if loc:
-                    redirects += 1
-                    target = urllib.parse.urljoin(target, loc)
-                    if resp.status == 303:
-                        m_now, bb_now = 'GET', None
+    def do_send(hs):
+        conn = None
+        target = uri
+        redirects = 0
+        m_now, bb_now = upper_method, body_bytes
+        try:
+            t_start = time.time()
+            while True:
+                parsed = urllib.parse.urlparse(target)
+                host = parsed.hostname
+                port = parsed.port or (443 if parsed.scheme == 'https' else 80)
+                path = parsed.path or '/'
+                if parsed.query:
+                    path += '?' + parsed.query
+                if parsed.scheme == 'https':
+                    conn = http.client.HTTPSConnection(host, port, timeout=15)
+                else:
+                    conn = http.client.HTTPConnection(host, port, timeout=15)
+                conn.request(m_now, path, body=bb_now, headers=hs)
+                resp = conn.getresponse()
+                t_first_byte = time.time()
+                resp_body_raw = resp.read()
+                t_end = time.time()
+                if resp.status in (301, 302, 303, 307, 308) and redirects < 5:
+                    loc = resp.getheader('Location')
+                    if loc:
+                        redirects += 1
+                        target = urllib.parse.urljoin(target, loc)
+                        if resp.status == 303:
+                            m_now, bb_now = 'GET', None
+                        conn.close()
+                        conn = None
+                        continue
+                break
+
+            ttfb_ms = round((t_first_byte - t_start) * 1000, 1)
+            download_ms = round((t_end - t_first_byte) * 1000, 1)
+            total_ms = round((t_end - t_start) * 1000, 1)
+
+            if (resp.getheader('Content-Encoding') or '').lower() == 'gzip':
+                try:
+                    resp_body_raw = gzip.decompress(resp_body_raw)
+                except Exception:
+                    pass
+            ctype = resp.getheader('Content-Type') or ''
+            cm = re.search(r'charset=([\w\-]+)', ctype, re.I)
+            enc = cm.group(1) if cm else 'utf-8'
+            try:
+                raw_text = resp_body_raw.decode(enc, errors='replace')
+            except (LookupError, TypeError):
+                raw_text = resp_body_raw.decode('utf-8', errors='replace')
+
+            body = None
+            try:
+                body = json.loads(raw_text)
+            except (json.JSONDecodeError, ValueError):
+                body = raw_text
+
+            return {
+                'status': resp.status,
+                'headers': dict(resp.getheaders()),
+                'body': body,
+                'raw_text': raw_text,
+                'size': len(resp_body_raw),
+                'time_ms': total_ms,
+                'timing': {'ttfb': ttfb_ms, 'download': download_ms},
+                'redirects': redirects,
+                'body_note': body_note,
+                'error': None
+            }
+        except Exception as e:
+            return _fetch_error(str(e))
+        finally:
+            if conn is not None:
+                try:
                     conn.close()
-                    conn = None
-                    continue
-            break
+                except Exception:
+                    pass
 
-        ttfb_ms = round((t_first_byte - t_start) * 1000, 1)
-        download_ms = round((t_end - t_first_byte) * 1000, 1)
-        total_ms = round((t_end - t_start) * 1000, 1)
+    result = do_send(send_headers)
 
-        if (resp.getheader('Content-Encoding') or '').lower() == 'gzip':
-            try:
-                resp_body_raw = gzip.decompress(resp_body_raw)
-            except Exception:
-                pass
-        ctype = resp.getheader('Content-Type') or ''
-        cm = re.search(r'charset=([\w\-]+)', ctype, re.I)
-        enc = cm.group(1) if cm else 'utf-8'
-        try:
-            raw_text = resp_body_raw.decode(enc, errors='replace')
-        except (LookupError, TypeError):
-            raw_text = resp_body_raw.decode('utf-8', errors='replace')
-
-        body = None
-        try:
-            body = json.loads(raw_text)
-        except (json.JSONDecodeError, ValueError):
-            body = raw_text
-
-        return {
-            'status': resp.status,
-            'headers': dict(resp.getheaders()),
-            'body': body,
-            'raw_text': raw_text,
-            'size': len(resp_body_raw),
-            'time_ms': total_ms,
-            'timing': {'ttfb': ttfb_ms, 'download': download_ms},
-            'redirects': redirects,
-            'body_note': body_note,
-            'error': None
-        }
-    except Exception as e:
-        return _fetch_error(str(e))
-    finally:
-        if conn is not None:
-            try:
-                conn.close()
-            except Exception:
-                pass
+    # ---- 401 兜底: 抓包 token 已被服务端轮换/过期 → 换最新捕获 token 重试一次 ----
+    if result.get('error') is None and _is_auth_fail(result['status'], result['body']):
+        latest = get_latest_auth(device_id)
+        if latest and latest.get('Authorization'):
+            cur_auth = next((v for k, v in send_headers.items()
+                             if k.lower() == 'authorization'), None)
+            if cur_auth != latest['Authorization']:
+                retry_h = {k: v for k, v in send_headers.items()
+                           if k.lower() not in ('authorization', 'refresh_token', 'refreshtoken')}
+                retry_h['Authorization'] = latest['Authorization']
+                if latest.get('refresh_token') and any(
+                        k.lower() == 'refresh_token' for k in send_headers):
+                    retry_h['refresh_token'] = latest['refresh_token']
+                retry = do_send(retry_h)
+                # 重试仍 401/出错 → 保留首次结果（如实反映"抓包 token 已失效"）
+                if (retry.get('error') is None
+                        and not _is_auth_fail(retry['status'], retry['body'])):
+                    note = '抓包token已失效，已用最新捕获token重放'
+                    retry['body_note'] = (retry['body_note'] + '; ' + note) if retry['body_note'] else note
+                    return retry
+    return result
 
 
 # ============== API 记忆库 ==============

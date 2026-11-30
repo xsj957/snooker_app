@@ -6,13 +6,14 @@
       捕获优先（logcat 响应完整时直接采用）+ 安全接口二次请求重放补全完整响应
       混合分级重放决策（--replay-mode auto）: 历史画像(devtools/api_profile.json)
         已知小接口且捕获完整 = 零重放; 已知大/不稳定接口 = 主动重放; 捕获截断 = 必重放
-      非幂等接口（解锁/退款/注销等）绝不重放；--no-replay 可完全关闭重放
+      重放闸门已全部解除（2026-11-30）: 含副作用接口也允许重放（重放=再执行一次真实操作，
+        UI 备注会标注）；--no-replay 可完全关闭重放；--replay-mode always 可强制全部二次请求
 
 用法：python devtools/api_tool.py auto [options]
 
 auto 参数：
   -s, --device   指定 ADB 设备 ID（多设备时必须指定，单设备自动检测）
-  --hide         隐藏轮询接口（默认隐藏7个高频轮询接口；--hide 不跟值=全部显示）
+  --hide         隐藏轮询接口（默认隐藏6个高频轮询接口；--hide 不跟值=全部显示）
   --restart      抓包前强制重启 App（确保产生新的请求日志）
   --pkg          指定 App 包名（默认自动检测国内/海外版）
 
@@ -533,7 +534,7 @@ def cmd_auto(args):
         - 响应体: 捕获完整时用捕获原文(真实); 捕获截断/缺失时才用重放响应;
         - 重放请求: 由 _fetch_full_response 按捕获原文字节级重建(body/headers/query);
         - 两者都在时做归一化 JSON 比对, 不一致打 replay_diff 标记;
-        - 副作用接口/污染体/uri 截断/App 侧异常 一律不重放。
+        - 闸门已解除: 副作用接口也重放; 仅污染体/uri 截断/App 侧异常（不可复现）不重放。
         """
         while not stop_event.is_set():
             try:
@@ -588,7 +589,8 @@ def cmd_auto(args):
                     else:
                         _replay_last[rkey] = now
             if replay_now:
-                py = _fetch_full_response(uri, method, data_str, req_headers=req_headers)
+                py = _fetch_full_response(uri, method, data_str,
+                                          req_headers=req_headers, device_id=device_id)
             py_ok = bool(py) and py.get('error') is None
 
             if py_ok:
@@ -830,6 +832,9 @@ def cmd_auto(args):
 
     def _on_auth(kind, value, device_id):
         """状态机认证捕获回调: token / refresh_token / userId"""
+        # 持续登记"最新 token"（重放 401 兜底用；与下方"只取首个"的自动认证互不影响）
+        if kind in ('token', 'refresh'):
+            _server.update_latest_auth(device_id, kind, value)
         should = False
         with _auto_auth_lock:
             if _auto_auth['detected']:
@@ -1196,13 +1201,12 @@ def main():
     auto_parser.add_argument("--hide", nargs="*", default=[
         "/mobile/getUserBoxStatus",
         "/mp/user/info",
-        "/mp/rank/clubList",
-        "/mp/rank/userBreakRank",
         "/mp/record/deviceOnlineInfo",
         "/mp/record/opponentStatistics",
         "/mp/record/simpleStatics",
         "/mp/coupon/checkEligibility",
-    ], help="隐藏接口（默认8个轮询接口；--hide 不跟值=全部显示；--hide /path=自定义）")
+    ], help="隐藏接口（默认6个轮询接口；--hide 不跟值=全部显示；--hide /path=自定义）"
+             "（2026-11-30: /mp/rank/clubList、/mp/rank/userBreakRank 已从默认隐藏移除，排行页接口可见）")
     auto_parser.add_argument("--restart", action="store_true", default=False, help="抓包前强制重启 App（确保产生新的请求日志）")
     auto_parser.add_argument("--pkg", default=None, help="指定 App 包名（默认自动检测）")
     auto_parser.add_argument("--no-replay", action="store_true", default=False,

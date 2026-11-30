@@ -61,12 +61,18 @@ logcat 对**大响应（>4000 字符）会截断**（Android logcat 单行限制
 | POLLUTED 徽章 | 请求体混入系统日志（历史数据） | — | — |
 | 200? 徽章 | status 为 logcat 推断值，非实测 | — | — |
 
-**重放闸门**（保证"重放请求 == 抓包请求"）：
-- **绝对禁放**（非幂等/消耗性）：buyitUseComboV3（扣券）、appPostVideoRefund（退款）、deleteAccount、wechatLogin（消耗授权码）、loginBoxAfterScanningQrCode
-- **测试环境放行 / 生产禁止**：埋点上报（event/track、addVideoEventFromMobile，测试对象）+ 幂等写（updateStatus、updateClientInfo、markVideoViewed*、saveDefaultClub，重发捕获体=重设同一状态）
-- 请求体被污染/不配平/带尾巴 → 拒发；uri 疑似截断 → 拒发；App 侧 DioException → 拒发
-- 生产环境未知接口 → 拒放；测试环境未知接口 → 允许（UI 标注）
-- `--no-replay` 纯被动模式；`--replay-allow /path` 追加白名单
+**重放闸门**（2026-11-30 起已按用户要求全部解除）：
+- 原"绝对禁放"（buyitUseComboV3/appPostVideoRefund/deleteAccount/wechatLogin/loginBoxAfterScanningQrCode）与"生产禁放"（埋点、幂等写、未知接口）**均已放开**：抓到的接口一律允许二次请求
+- 副作用接口重放 = 再执行一次真实操作，后端一般返回"已处理/不存在"类错误码——重放响应**不能**当作 App 当次收到的响应记入测试结果（见 4.1 提醒）；UI 重放备注仍标注"副作用接口"提醒语义
+- 仍会拒发的只剩**物理不可复现**场景：请求体被污染/不配平/带尾巴、uri 疑似截断、App 侧 DioException
+- `--no-replay` 仍是完全关闭重放的唯一开关；`--replay-allow /path` 已无必要（默认全放）
+- **401 兜底（2026-11-30 起）**：重放用的是抓包当时的 token，若 App 在此期间轮换/刷新过
+  token（或抓包时 header 行被 logcat 截断），刷新行就会**概率性**返回
+  `{"code":401,"message":"无效的授权token"}`。工具现持续登记每台设备 logcat 里最新捕获的
+  Authorization（不分接口、含隐藏请求），重放遇 401 自动换最新 token 重试一次，
+  成功则响应备注"抓包token已失效，已用最新捕获token重放"。
+  重试仍 401 = 连最新 token 都失效（App 侧登录态已过期，需回 App 操作一下重新捕获）
+- 想让完整版工具对所有接口都做二次请求（含捕获完整的小接口）：`--replay-mode always`
 - 重放只发**捕获到的原始 headers**，不注入工具全局 token（公开接口重放 != 抓包的根因之一）
 
 **混合分级重放决策（--replay-mode auto，默认）**：历史画像存于 `devtools/api_profile.json`
@@ -80,7 +86,7 @@ logcat 对**大响应（>4000 字符）会截断**（Android logcat 单行限制
 | 截断/丢失 | 任意 | 必重放 | REPLAY |
 
 - `--replay-mode reactive` = 仅捕获不完整时重放；`always` = 允许即重放（旧行为）
-- 画像安全优先级最低: DENY/TEST_ONLY 名单与 --no-replay 永远优先
+- 画像安全优先级最低: DENY/TEST_ONLY 名单已解除不再拦截；仅 --no-replay 永远优先
 - UI: 行徽章 `LG`(历史大响应) / `UNST`(高截断率)；Headers 页 History Profile 行展示 p95/样本/截断/重放
 
 **回归测试**: `python devtools/test_state_machine.py`（17 条合成 logcat fixture，无需真机）

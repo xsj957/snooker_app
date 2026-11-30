@@ -140,9 +140,10 @@ def test_orphan_device_and_ttl():
     cache.put(("dev1", "U"), {'text': 'T', 'headers': {}, 'complete': True})
     assert cache.pop(("dev2", "U")) is None
     assert cache.pop(("dev1", "U"))['text'] == 'T'
-    stale = OrphanCache(ttl=0)
+    # ttl=-1 → 任何时钟精度下 diff(>=0) 都 > ttl，确定性过期；
+    # 旧写法 ttl=0+sleep(0.01) 在 monotonic 粗精度机器上 diff=0 会抖（2026-11-30 修复）
+    stale = OrphanCache(ttl=-1)
     stale.put(("dev1", "U"), {'text': 'T', 'headers': {}, 'complete': True})
-    time.sleep(0.01)
     assert stale.pop(("dev1", "U")) is None
 
 
@@ -363,18 +364,21 @@ def test_truncated_json_not_complete():
 
 
 def test_replay_policy_tiers():
-    """重放闸门三级: 副作用全禁 / 埋点仅测试环境 / 只读全放; 变体不绕过"""
+    """重放闸门已解除(2026-11-30): 全接口全环境一律放行; 仅 --no-replay 拒绝; reason 只做类型标注"""
     from devtools.server import replay_policy
     assert replay_policy('/mp/event/track', 'test')[0] is True
-    assert replay_policy('/mp/event/track', 'prod')[0] is False
-    assert replay_policy('/video/videoinfo/buyitUseComboV3', 'test')[0] is False
-    assert replay_policy('/video/videoinfo/buyitUseComboV3', 'prod')[0] is False
+    assert replay_policy('/mp/event/track', 'prod')[0] is True
+    assert replay_policy('/video/videoinfo/buyitUseComboV3', 'test')[0] is True
+    assert replay_policy('/video/videoinfo/buyitUseComboV3', 'prod')[0] is True
     assert replay_policy('/mp/user/info', 'test')[0] is True
-    assert replay_policy('/VIDEO/VIDEOINFO/BUYITUSECOMBOV3/', 'test')[0] is False
-    # 幂等写: 测试环境放行 / 生产禁止
-    assert replay_policy('/video/videoClient/updateStatus', 'test')[0] is True
-    assert replay_policy('/video/videoClient/updateStatus', 'prod')[0] is False
+    assert replay_policy('/VIDEO/VIDEOINFO/BUYITUSECOMBOV3/', 'test')[0] is True
+    assert replay_policy('/video/videoClient/updateStatus', 'prod')[0] is True
     assert replay_policy('/mp/record/markVideoViewed', 'test')[0] is True
+    assert replay_policy('/some/unknown/path', 'prod')[0] is True
+    # 副作用接口仍被标注（提醒语义，不拦截）
+    assert '副作用' in replay_policy('/video/videoOrder/appPostVideoRefund', 'prod')[1]
+    # --no-replay 是唯一拒绝开关
+    assert replay_policy('/mp/user/info', 'test', no_replay=True)[0] is False
 
 
 def test_profile_classify_and_decide():
@@ -412,6 +416,34 @@ def test_profile_classify_and_decide():
         assert decide_replay(True, True, 'small', 'always') is True
     finally:
         pm.shutdown()
+
+
+def test_latest_auth_registry_and_auth_fail():
+    """401 兜底: 最新token登记/取用 + 认证失效判定（纯逻辑，无网络）"""
+    from devtools.server import update_latest_auth, get_latest_auth, _is_auth_fail
+
+    # 认证失效判定: HTTP 401 或业务 code 401
+    assert _is_auth_fail(401, {}) is True
+    assert _is_auth_fail(200, {'code': 401, 'message': '无效的授权token'}) is True
+    assert _is_auth_fail(200, {'code': '401'}) is True
+    assert _is_auth_fail(200, {'code': 0, 'data': []}) is False
+    assert _is_auth_fail(200, None) is False
+    assert _is_auth_fail(500, 'gateway error') is False
+
+    # 登记簿: 按设备分键、持续覆盖、可独立取用
+    update_latest_auth('devA_test', 'token', 'Bearer A1')
+    update_latest_auth('devB_test', 'token', 'Bearer B1')
+    assert get_latest_auth('devA_test')['Authorization'] == 'Bearer A1'
+    assert get_latest_auth('devB_test')['Authorization'] == 'Bearer B1'
+    update_latest_auth('devA_test', 'token', 'Bearer A2')
+    assert get_latest_auth('devA_test')['Authorization'] == 'Bearer A2'
+    update_latest_auth('devA_test', 'refresh', 'RT-A2')
+    assert get_latest_auth('devA_test')['refresh_token'] == 'RT-A2'
+    # 清理，避免污染同进程其它用例的 get_latest_auth(None) 回退
+    import devtools.server as _srv
+    with _srv._latest_auth_lock:
+        for _k in ('devA_test', 'devB_test'):
+            _srv._latest_auth_by_device.pop(_k, None)
 
 
 if __name__ == "__main__":
