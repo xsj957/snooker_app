@@ -1,0 +1,608 @@
+{
+  "generated": "20261204_1712",
+  "env": "SIT 121.40.243.17/supervisions",
+  "table": "ten_score",
+  "scope": "每人 id 最大的一行",
+  "rows": {
+    "00001113-e9e1-4b4d-b093-eb8a016bfb4d": {
+      "before": {
+        "id": 109678,
+        "score": 129,
+        "adequacy": 5.333,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 126,
+        "adequacy": 1.782
+      }
+    },
+    "00005597-85bd-41e5-b670-d288de3ab201": {
+      "before": {
+        "id": 109679,
+        "score": 129,
+        "adequacy": 5.488,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 111,
+        "adequacy": 15.87
+      }
+    },
+    "0000ac77-9083-49b5-a61d-8b5c4171cb8c": {
+      "before": {
+        "id": 109680,
+        "score": 129,
+        "adequacy": 5.308,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 80,
+        "adequacy": 2.48
+      }
+    },
+    "0000b357-4eaa-4531-bfa1-0e99d23ab2f8": {
+      "before": {
+        "id": 109681,
+        "score": 129,
+        "adequacy": 5.447,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 102,
+        "adequacy": 5.978
+      }
+    },
+    "0000ef01-73c3-4504-bb7c-8531587fd08d": {
+      "before": {
+        "id": 109682,
+        "score": 129,
+        "adequacy": 5.505,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 85,
+        "adequacy": 10.408
+      }
+    },
+    "000111fd-c819-4f47-9f63-41694972eac5": {
+      "before": {
+        "id": 109683,
+        "score": 129,
+        "adequacy": 5.394,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 93,
+        "adequacy": 6.68
+      }
+    },
+    "00016a54-9cfc-411d-9f7f-b00fc95f4e60": {
+      "before": {
+        "id": 109684,
+        "score": 129,
+        "adequacy": 5.444,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 91,
+        "adequacy": 10.505
+      }
+    },
+    "0001aa90-46aa-4958-a101-6008665db8ad": {
+      "before": {
+        "id": 109685,
+        "score": 129,
+        "adequacy": 5.313,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 86,
+        "adequacy": 18.605
+      }
+    },
+    "0002417b-9506-4855-a335-37e9114556d9": {
+      "before": {
+        "id": 109686,
+        "score": 129,
+        "adequacy": 5.28,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 113,
+        "adequacy": 1.519
+      }
+    },
+    "000292d5-b68c-4389-8dda-8a309865fa2d": {
+      "before": {
+        "id": 109687,
+        "score": 129,
+        "adequacy": 5.263,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 115,
+        "adequacy": 15.349
+      }
+    },
+    "0002d2d7-cc81-45e3-a7c5-370c7494e275": {
+      "before": {
+        "id": 109688,
+        "score": 129,
+        "adequacy": 5.216,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 124,
+        "adequacy": 16.681
+      }
+    },
+    "00032c64-9f4b-4584-92cd-32f38ad57324": {
+      "before": {
+        "id": 109689,
+        "score": 129,
+        "adequacy": 5.391,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 103,
+        "adequacy": 4.84
+      }
+    },
+    "00037431-2fa7-444c-bb77-44a0cde07008": {
+      "before": {
+        "id": 109690,
+        "score": 129,
+        "adequacy": 5.455,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 123,
+        "adequacy": 10.917
+      }
+    },
+    "00037b59-a00b-4242-bc5a-1f8592958055": {
+      "before": {
+        "id": 109691,
+        "score": 129,
+        "adequacy": 5.369,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 120,
+        "adequacy": 17.065
+      }
+    },
+    "0003ba74-5e30-48ec-ac6e-79438f5c185d": {
+      "before": {
+        "id": 109692,
+        "score": 129,
+        "adequacy": 5.275,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 101,
+        "adequacy": 5.937
+      }
+    },
+    "0003e73c-1e06-4d5d-8890-5d6119320b80": {
+      "before": {
+        "id": 109693,
+        "score": 129,
+        "adequacy": 5.302,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 81,
+        "adequacy": 19.006
+      }
+    },
+    "00047101-6f34-451b-bd28-b13e16649340": {
+      "before": {
+        "id": 109694,
+        "score": 129,
+        "adequacy": 5.472,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 118,
+        "adequacy": 3.77
+      }
+    },
+    "0004de90-7849-40af-8d12-5af7df1fa56a": {
+      "before": {
+        "id": 109695,
+        "score": 129,
+        "adequacy": 5.5,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 84,
+        "adequacy": 14.116
+      }
+    },
+    "0004e5d9-c0cb-439f-8696-d733e88b112b": {
+      "before": {
+        "id": 109696,
+        "score": 129,
+        "adequacy": 5.322,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 121,
+        "adequacy": 3.317
+      }
+    },
+    "0004f8f6-7640-4681-90b1-65cf276812c7": {
+      "before": {
+        "id": 109697,
+        "score": 129,
+        "adequacy": 5.4,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 125,
+        "adequacy": 18.181
+      }
+    },
+    "00050109-179b-44b8-9de9-2e392a9a8e17": {
+      "before": {
+        "id": 109698,
+        "score": 129,
+        "adequacy": 5.502,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 108,
+        "adequacy": 19.982
+      }
+    },
+    "000507ec-6307-47ae-985b-8581eb75b477": {
+      "before": {
+        "id": 109699,
+        "score": 129,
+        "adequacy": 5.433,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 129,
+        "adequacy": 13.052
+      }
+    },
+    "000548c8-a15a-453a-a323-fd14f5636302": {
+      "before": {
+        "id": 109700,
+        "score": 129,
+        "adequacy": 5.305,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 92,
+        "adequacy": 14.134
+      }
+    },
+    "00059d6f-f851-4174-a317-675ffc86188d": {
+      "before": {
+        "id": 109701,
+        "score": 129,
+        "adequacy": 5.288,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 98,
+        "adequacy": 13.107
+      }
+    },
+    "0006a62d-651a-42b2-a24b-f2ba6794ccea": {
+      "before": {
+        "id": 109702,
+        "score": 129,
+        "adequacy": 5.15,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 127,
+        "adequacy": 10.297
+      }
+    },
+    "0007510d-d59b-4dca-b5b0-82568b72f506": {
+      "before": {
+        "id": 109703,
+        "score": 129,
+        "adequacy": 5.447,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 94,
+        "adequacy": 17.336
+      }
+    },
+    "0007d3c8-098a-4639-ac1e-d35793c35943": {
+      "before": {
+        "id": 109704,
+        "score": 129,
+        "adequacy": 5.097,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 96,
+        "adequacy": 17.047
+      }
+    },
+    "0007ef89-c131-4a34-a1ff-f0108649d280": {
+      "before": {
+        "id": 109705,
+        "score": 129,
+        "adequacy": 5.125,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 97,
+        "adequacy": 13.493
+      }
+    },
+    "0008010b-5b6b-485f-aafd-9f6173691228": {
+      "before": {
+        "id": 109706,
+        "score": 129,
+        "adequacy": 5.508,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 107,
+        "adequacy": 12.246
+      }
+    },
+    "00080cea-d43a-412f-a4fa-a2d121ba2249": {
+      "before": {
+        "id": 109707,
+        "score": 129,
+        "adequacy": 5.361,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 122,
+        "adequacy": 5.874
+      }
+    },
+    "0008402a-901c-4e3d-b63d-26473f4ac2bc": {
+      "before": {
+        "id": 109708,
+        "score": 129,
+        "adequacy": 5.197,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 105,
+        "adequacy": 6.619
+      }
+    },
+    "0008677f-e954-44c9-8044-a245960711e6": {
+      "before": {
+        "id": 109709,
+        "score": 129,
+        "adequacy": 5.383,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 106,
+        "adequacy": 5.711
+      }
+    },
+    "00086974-135d-4e0e-8171-6dbb57602143": {
+      "before": {
+        "id": 109710,
+        "score": 129,
+        "adequacy": 5.305,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 89,
+        "adequacy": 5.356
+      }
+    },
+    "000894b1-14e0-489b-b68f-0bd27553832d": {
+      "before": {
+        "id": 109711,
+        "score": 129,
+        "adequacy": 5.283,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 88,
+        "adequacy": 6.512
+      }
+    },
+    "00090066-6d68-47e6-b0ee-f84bc9b891b9": {
+      "before": {
+        "id": 109712,
+        "score": 129,
+        "adequacy": 5.483,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 110,
+        "adequacy": 12.141
+      }
+    },
+    "00093362-d4bc-418e-bd3b-42c1e918e69e": {
+      "before": {
+        "id": 109713,
+        "score": 129,
+        "adequacy": 5.283,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 87,
+        "adequacy": 9.043
+      }
+    },
+    "00098e5f-c67d-41d1-a3b7-e01b0dd5d99a": {
+      "before": {
+        "id": 109714,
+        "score": 129,
+        "adequacy": 5.538,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 99,
+        "adequacy": 6.037
+      }
+    },
+    "000b1473-4353-4325-b6fc-cc5bf5955103": {
+      "before": {
+        "id": 109715,
+        "score": 129,
+        "adequacy": 5.313,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 109,
+        "adequacy": 16.316
+      }
+    },
+    "000b1896-fdfe-415a-98b8-04927e004759": {
+      "before": {
+        "id": 109716,
+        "score": 129,
+        "adequacy": 8.963,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 117,
+        "adequacy": 2.388
+      }
+    },
+    "000b6e4b-97d8-4111-9efd-702a54070235": {
+      "before": {
+        "id": 109717,
+        "score": 129,
+        "adequacy": 9.638,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 83,
+        "adequacy": 3.578
+      }
+    },
+    "000c136f-5e3f-41cd-8b5b-5b1ad652cceb": {
+      "before": {
+        "id": 109718,
+        "score": 129,
+        "adequacy": 5.252,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 114,
+        "adequacy": 8.608
+      }
+    },
+    "000c1cf4-50b0-4dcb-851a-79f7326fb131": {
+      "before": {
+        "id": 109719,
+        "score": 129,
+        "adequacy": 5.286,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 119,
+        "adequacy": 7.251
+      }
+    },
+    "000c92cf-2488-4167-8d4a-c7b536ca7ea8": {
+      "before": {
+        "id": 109720,
+        "score": 129,
+        "adequacy": 5.494,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 112,
+        "adequacy": 9.938
+      }
+    },
+    "000d1b5e-995e-420b-80cc-4168faabcd51": {
+      "before": {
+        "id": 109721,
+        "score": 129,
+        "adequacy": 5.422,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 104,
+        "adequacy": 18.939
+      }
+    },
+    "000d215e-3449-4fe5-a329-fe948e5098f4": {
+      "before": {
+        "id": 109722,
+        "score": 129,
+        "adequacy": 9.777,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 100,
+        "adequacy": 13.536
+      }
+    },
+    "000e0001-34da-4b07-a7a4-90359b9ddddb": {
+      "before": {
+        "id": 109723,
+        "score": 129,
+        "adequacy": 5.194,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 116,
+        "adequacy": 15.798
+      }
+    },
+    "000e71e3-ddcd-4012-ae1a-3041f5e85932": {
+      "before": {
+        "id": 109724,
+        "score": 129,
+        "adequacy": 5.258,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 90,
+        "adequacy": 18.896
+      }
+    },
+    "000f2172-d8bf-4aee-ba85-b0b479d83ce5": {
+      "before": {
+        "id": 109725,
+        "score": 129,
+        "adequacy": 5.041,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 128,
+        "adequacy": 2.896
+      }
+    },
+    "000fb2ba-04f8-4d21-82b9-40674e4b742f": {
+      "before": {
+        "id": 109726,
+        "score": 129,
+        "adequacy": 5.205,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 82,
+        "adequacy": 13.163
+      }
+    },
+    "000fec1b-f006-497e-bd89-20eda0885c81": {
+      "before": {
+        "id": 109727,
+        "score": 129,
+        "adequacy": 5.233,
+        "update_time": "2026-12-04 16:44:10"
+      },
+      "after": {
+        "score": 95,
+        "adequacy": 11.885
+      }
+    }
+  }
+}

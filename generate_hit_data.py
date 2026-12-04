@@ -5,8 +5,14 @@
 - 从 ten_user 表获取前 500 个用户
 - 每个用户插入 500 条随机击球数据
 - 总计 250,000 行
+
+用法:
+  全量模式(默认):   python generate_hit_data.py
+  指定用户模式:     python generate_hit_data.py <user_id>
+  追加(已有数据):   python generate_hit_data.py <user_id> --force
 """
 
+import sys
 import pymysql
 import random
 from datetime import datetime, timedelta
@@ -93,6 +99,18 @@ def get_user_ids(limit=USER_COUNT):
     return user_ids
 
 
+def check_single_user(user_id):
+    """校验指定用户是否存在于 ten_user，并统计其已有的击球数据行数"""
+    conn = pymysql.connect(**DB_CONFIG)
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*) FROM ten_user WHERE id = %s", (user_id,))
+    user_exists = cursor.fetchone()[0] > 0
+    cursor.execute("SELECT COUNT(*) FROM ten_hit_info_simple WHERE id = %s", (user_id,))
+    existing_rows = cursor.fetchone()[0]
+    conn.close()
+    return user_exists, existing_rows
+
+
 def build_insert_sql(user_ids):
     """为一批用户构建批量 INSERT 语句（随机数据）"""
     rows = []
@@ -121,9 +139,30 @@ def build_insert_sql(user_ids):
 
 
 def main():
-    print(f"正在从 ten_user 表获取前 {USER_COUNT} 个用户...")
-    user_ids = get_user_ids(USER_COUNT)
-    print(f"获取到 {len(user_ids)} 个用户")
+    args = sys.argv[1:]
+    force = '--force' in args
+    if force:
+        args.remove('--force')
+
+    if args:
+        # 指定用户模式: python generate_hit_data.py <user_id> [--force]
+        user_id = args[0]
+        user_ids = [user_id]
+        print(f"指定用户模式: {user_id}")
+        user_exists, existing_rows = check_single_user(user_id)
+        if not user_exists:
+            print(f"❌ ten_user 中不存在用户 {user_id}，终止插入")
+            return
+        if existing_rows > 0 and not force:
+            print(f"⚠️ 该用户在 ten_hit_info_simple 已有 {existing_rows} 行数据，"
+                  f"继续插入将产生重复 frame。确认要追加请在参数后加 --force")
+            return
+        if existing_rows > 0:
+            print(f"⚠️ --force 模式：已有 {existing_rows} 行，继续追加")
+    else:
+        print(f"正在从 ten_user 表获取前 {USER_COUNT} 个用户...")
+        user_ids = get_user_ids(USER_COUNT)
+    print(f"目标用户数: {len(user_ids)}")
 
     total_rows = len(user_ids) * RECORDS_PER_USER
     print(f"将插入 {len(user_ids)} 个用户 × {RECORDS_PER_USER} 条数据 = {total_rows:,} 行")

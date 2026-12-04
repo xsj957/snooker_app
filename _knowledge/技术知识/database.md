@@ -531,6 +531,16 @@ WHERE vo.user_id = '{user_id}';
 | notice_read / notice_read_time | tinyint/datetime | 是否已读通知 / 已读时间 |
 | create_time / update_time | datetime | 创建/更新时间 |
 
+#### location 字段实测要点（2026-12-03 补充，约球模块相关 🔴）
+
+1. **轴序**：SRID=4326，`ST_AsText` / `ST_X` / `ST_Y` 实测顺序为 **（纬度, 经度）**，即 ST_X=纬度；而 DBeaver 数据网格显示为 `POINT(经度 纬度)`（显示层做了轴序归一化），两者相反，肉眼核对易搞错。
+2. **手工改位置的标准写法**：`location = ST_GeomFromText('POINT(纬度 经度)', 4326)`，执行后用 `SELECT ST_AsText(location), ST_X(location)` 校验 ST_X≈纬度值。
+3. **`POINT(0 0)` = 未设置位置**（伴随 location_desc/province/city 为 NULL），不是真实坐标，附近/距离类用例必须过滤。
+4. **编码规则**：`province_code/city_code/county_code = '156'(国家码) + 6位国标行政区划码`（如 156440309=龙华区 440309），`town_code = 156 + 统计用区划码`（如 156440309003=民治街道）。湖南省=156430000、长沙市=156430100、岳麓区=156430104。
+5. **整套字段必须同改**：改位置需同时更新 location + location_desc + province/city/county/town 及各级 code，否则出现"坐标在湖南、文案显示深圳"的脏数据（实测 id=335 的用户行即此状态），距离计算与界面展示会互相矛盾。
+6. **坐标系统**：App 上报为微信/腾讯定位 SDK 的 GCJ-02（火星坐标），与 GPS 原始 WGS-84 有约 100~500 m 偏差，核对距离属正常，勿误报 Bug。
+7. **DBeaver 粘贴教训**：给 DBeaver 执行的 SQL 不要带行尾中文注释（粘贴/选中执行时注释可能被截断成裸文本，报 1064），注释单独成行或直接不加。
+
 ### 3.8 ten_user_auth — 用户授权登录表（71 条）
 
 > 支持多平台授权登录（微信/Apple/Google/Facebook）
