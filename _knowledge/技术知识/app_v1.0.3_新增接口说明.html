@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app_v1.0.3 新增接口说明（前端）</title>
+<style>
+:root {
+  --text: #1f2328; --muted: #57606a; --border: #d0d7de; --bg-soft: #f6f8fa;
+  --link: #0969da; --code-bg: rgba(175,184,193,.25);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text); background: #fff;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 15px; line-height: 1.7;
+}
+.layout { display: flex; max-width: 1280px; margin: 0 auto; }
+/* ---------- 侧边目录 ---------- */
+.sidebar {
+  width: 300px; flex: 0 0 300px; padding: 24px 8px 48px 20px;
+  position: sticky; top: 0; max-height: 100vh; overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+.sidebar-title { font-weight: 700; font-size: 14px; color: var(--muted); margin: 0 0 8px 10px; letter-spacing: 1px; }
+.sidebar nav ul { list-style: none; margin: 0; padding: 0; }
+.sidebar nav ul ul { padding-left: 14px; font-size: 12.5px; }
+.sidebar nav li { margin: 1px 0; }
+.sidebar nav a {
+  display: block; padding: 3px 10px; border-radius: 6px;
+  color: var(--muted); text-decoration: none; border-left: 2px solid transparent;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sidebar nav a:hover { color: var(--link); background: var(--bg-soft); }
+.sidebar nav a.active { color: var(--link); background: #eaf2ff; border-left-color: var(--link); font-weight: 600; }
+/* ---------- 正文 ---------- */
+.content { flex: 1; min-width: 0; padding: 32px 48px 80px; }
+.doc-meta { color: var(--muted); font-size: 12.5px; margin-bottom: 20px; padding: 8px 14px; background: var(--bg-soft); border-radius: 6px; }
+h1, h2, h3, h4 { scroll-margin-top: 16px; line-height: 1.4; }
+h1 { font-size: 28px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+h2 { font-size: 22px; margin-top: 44px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 18px; margin-top: 32px; }
+h4 { font-size: 15.5px; margin-top: 24px; color: #24292f; }
+a { color: var(--link); }
+hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+code {
+  font-family: Consolas, "Cascadia Code", "JetBrains Mono", Menlo, monospace;
+  font-size: 86%; background: var(--code-bg); padding: .18em .4em; border-radius: 5px;
+  word-break: break-all;
+}
+pre {
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; line-height: 1.55;
+}
+pre code { background: none; padding: 0; font-size: 13px; word-break: normal; }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+th, td { border: 1px solid var(--border); padding: 7px 12px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(2n) { background: #fbfcfd; }
+blockquote {
+  margin: 14px 0; padding: 10px 16px; color: var(--muted);
+  background: #eef4fc; border-left: 4px solid #4a8fd4; border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 4px 0; }
+ul, ol { padding-left: 26px; }
+li { margin: 3px 0; }
+strong { font-weight: 650; }
+/* GET/POST 徽标 */
+.method { display: inline-block; min-width: 44px; text-align: center; font-weight: 700;
+  font-size: 12px; padding: 1px 8px; border-radius: 5px; font-family: Consolas, monospace; }
+.method-get  { color: #116329; background: #dafbe1; border: 1px solid #aceebb; }
+.method-post { color: #9a5700; background: #fff8c5; border: 1px solid #eed888; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+@media (max-width: 960px) { .sidebar { display: none; } .content { padding: 24px 18px 60px; } }
+@media print { .sidebar { display: none; } .content { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sidebar-title">目 录</div>
+  <nav><ul>
+<li><a href="#app_v103-新增接口说明前端">app_v1.0.3 新增接口说明（前端）</a><ul>
+<li><a href="#0-通用约定">0. 通用约定</a><ul>
+<li><a href="#01-统一响应包装">0.1 统一响应包装</a></li>
+<li><a href="#02-鉴权">0.2 鉴权</a></li>
+<li><a href="#03-日期口径">0.3 日期口径</a></li>
+<li><a href="#04-俱乐部动态-type-枚举">0.4 俱乐部动态 type 枚举</a></li>
+<li><a href="#05-接口总览">0.5 接口总览</a></li>
+</ul></li>
+<li><a href="#1-公众号配置">1. 公众号配置</a><ul>
+<li><a href="#11-post-mppagetconfig">1.1 POST /mp/pa/getConfig</a></li>
+</ul></li>
+<li><a href="#2-vod-上传与资源">2. VOD 上传与资源</a><ul>
+<li><a href="#21-post-mpvodgetsignature">2.1 POST /mp/vod/getSignature</a></li>
+<li><a href="#22-post-mpvoddeletemedia">2.2 POST /mp/vod/deleteMedia</a></li>
+</ul></li>
+<li><a href="#3-俱乐部动态">3. 俱乐部动态</a><ul>
+<li><a href="#31-get-mpclubnewsgetclubnews">3.1 GET /mp/clubNews/getClubNews</a></li>
+<li><a href="#32-post-mpclubnewssharevideo">3.2 POST /mp/clubNews/shareVideo</a></li>
+<li><a href="#33-post-mpclubnewsgetclubvideonews">3.3 POST /mp/clubNews/getClubVideoNews</a></li>
+<li><a href="#34-post-mpclubnewsgetunreadnewscount">3.4 POST /mp/clubNews/getUnreadNewsCount</a></li>
+</ul></li>
+<li><a href="#4-用户配置">4. 用户配置</a><ul>
+<li><a href="#41-get-mpusersettingsgetusersettings">4.1 GET /mp/userSettings/getUserSettings</a></li>
+<li><a href="#42-post-mpusersettingsupdateusersettings">4.2 POST /mp/userSettings/updateUserSettings</a></li>
+</ul></li>
+<li><a href="#5-战绩">5. 战绩</a><ul>
+<li><a href="#51-post-mprecordcompetitionwithvideosanditemidx">5.1 POST /mp/record/competitionWithVideosAndItemIdx</a></li>
+</ul></li>
+<li><a href="#6-已有接口的兼容变更">6. 已有接口的兼容变更</a><ul>
+<li><a href="#61-get-mpselectclubnews">6.1 GET /mp/selectClubNews</a></li>
+<li><a href="#62-post-mprecordsimplestatics">6.2 POST /mp/record/simpleStatics</a></li>
+</ul></li>
+<li><a href="#7-联调建议与已知差异汇总">7. 联调建议与已知差异汇总</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="content">
+  <div class="doc-meta">来源：app_v1.0.3_新增接口说明.md ｜ 生成时间：2026-12-18 10:46 ｜ 由 Markdown 自动转换，内容以 .md 源文件为准</div>
+<h1 id="app_v103-新增接口说明前端">app_v1.0.3 新增接口说明（前端）</h1>
+<blockquote>
+<p>对比分支：<code>feature/app_v1.0.3_20261231</code> vs <code>main</code><br />
+适用对象：App / H5 前端开发<br />
+更新时间：2026-12-16<br />
+说明：本文只描述相对 <code>main</code> 新增或变更的 HTTP 接口契约，不包含任何服务端密钥、Token、数据库或 Redis 连接信息。</p>
+</blockquote>
+<hr />
+<h2 id="0-通用约定">0. 通用约定</h2>
+<h3 id="01-统一响应包装">0.1 统一响应包装</h3>
+<p>所有接口都返回统一结构：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>Integer</td>
+<td><code>0</code> 表示成功，<code>1</code> 表示失败</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Object</td>
+<td>业务数据；无数据时可能为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>msg</code></td>
+<td>String</td>
+<td>提示信息</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Long</td>
+<td>列表总数；本文新增接口一般不使用</td>
+</tr>
+</tbody>
+</table>
+<p>示例：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {},
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h3 id="02-鉴权">0.2 鉴权</h3>
+<p>除特别说明外，本文所有 <code>/mp/**</code> 接口都需要携带登录态：</p>
+<pre><code class="language-http">Authorization: Bearer &lt;JWT&gt;
+</code></pre>
+<p><code>POST</code> 接口默认使用 <code>application/json; charset=UTF-8</code>。</p>
+<p>例外：</p>
+<ul>
+<li><code>POST /mp/pa/getConfig</code>：已在安全配置中显式放行，无需登录态。</li>
+<li><code>POST /mp/vod/getSignature</code>：源码标注了 <code>@PermitAll</code>，但未加入安全配置的放行名单，<strong>实际仍按 <code>/mp/**</code> 处理，需要携带 <code>Authorization</code></strong>。前端建议按需要登录处理。</li>
+</ul>
+<h3 id="03-日期口径">0.3 日期口径</h3>
+<p><code>days</code> 参数含义统一为：</p>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>今天</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>昨天</td>
+</tr>
+</tbody>
+</table>
+<p>服务端每天 <strong>9 点前</strong>仍按前一天计算，接口返回的 <code>dateStr</code> 是本次查询实际使用的日期。</p>
+<h3 id="04-俱乐部动态-type-枚举">0.4 俱乐部动态 <code>type</code> 枚举</h3>
+<p><code>type</code> 是业务语义类型，与荣誉榜 <code>clubtop:Max</code> 的 <code>type=1~6</code> 不是同一套编码。</p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>枚举名</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>CLUB_FIRST_MATCH</code></td>
+<td>今日俱乐部首战</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>CLUB_FIRST_BREAK_SCORE</code></td>
+<td>今日俱乐部首杆</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>FIRST_CENTURY_BREAK</code></td>
+<td>首次破百</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>BREAK_SCORE_REFRESH_SWITCH_NOT_CENTURY</code></td>
+<td>刷新单杆（未破百，当日纪录换人）</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>BREAK_SCORE_REFRESH_SAME_NOT_CENTURY</code></td>
+<td>刷新单杆（未破百，当日纪录未换人）</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>BREAK_SCORE_REFRESH_SWITCH_CENTURY</code></td>
+<td>刷新单杆（破百，当日纪录换人）</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>BREAK_SCORE_REFRESH_SAME_CENTURY</code></td>
+<td>刷新单杆（破百，当日纪录未换人）</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>PERSONAL_BREAK_SCORE</code></td>
+<td>个人达成单杆（未破百）</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>PERSONAL_CENTURY_BREAK</code></td>
+<td>个人达成单杆（破百）</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>DAILY_OPPONENT_COUNT</code></td>
+<td>今日交手人数</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>WIN_STREAK</code></td>
+<td>今日连胜</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>WIN_STREAK_BROKEN</code></td>
+<td>连胜被终结</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>BREAK_SCORE_IMPROVED_3_MONTHS</code></td>
+<td>近 3 个月涨球</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>NIGHT_OWL</code></td>
+<td>夜猫子</td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>FASTEST_HIT_TIME_FIRST</code></td>
+<td>单场出杆最快（今日首次）</td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>FASTEST_HIT_TIME_SELF</code></td>
+<td>刷新自己最快出杆</td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>FASTEST_HIT_TIME_OTHER</code></td>
+<td>刷新他人最快出杆</td>
+</tr>
+<tr>
+<td>60</td>
+<td><code>VIDEO_HIGHLIGHT</code></td>
+<td>精彩集锦视频</td>
+</tr>
+<tr>
+<td>61</td>
+<td><code>VIDEO_BREAK_SCORE</code></td>
+<td>单杆视频</td>
+</tr>
+<tr>
+<td>62</td>
+<td><code>VIDEO_SHARED</code></td>
+<td>分享视频</td>
+</tr>
+</tbody>
+</table>
+<p>各类型动态的详细字段见：<code>doc/俱乐部动态消息字段说明.md</code>。</p>
+<h3 id="05-接口总览">0.5 接口总览</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>方法</th>
+<th>鉴权</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/mp/pa/getConfig</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>免登录</td>
+<td>获取微信 JS-SDK 签名配置</td>
+</tr>
+<tr>
+<td><code>/mp/vod/getSignature</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>获取腾讯云 VOD 上传签名</td>
+</tr>
+<tr>
+<td><code>/mp/vod/deleteMedia</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>删除 VOD 媒体资源</td>
+</tr>
+<tr>
+<td><code>/mp/clubNews/getClubNews</code></td>
+<td><span class="method method-get">GET</span></td>
+<td>需登录</td>
+<td>查询 App 端俱乐部动态</td>
+</tr>
+<tr>
+<td><code>/mp/clubNews/shareVideo</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>分享 VOD 视频到俱乐部动态</td>
+</tr>
+<tr>
+<td><code>/mp/clubNews/getClubVideoNews</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>查询俱乐部视频动态</td>
+</tr>
+<tr>
+<td><code>/mp/clubNews/getUnreadNewsCount</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>查询俱乐部动态未读数</td>
+</tr>
+<tr>
+<td><code>/mp/userSettings/getUserSettings</code></td>
+<td><span class="method method-get">GET</span></td>
+<td>需登录</td>
+<td>查询用户配置</td>
+</tr>
+<tr>
+<td><code>/mp/userSettings/updateUserSettings</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>更新用户配置</td>
+</tr>
+<tr>
+<td><code>/mp/record/competitionWithVideosAndItemIdx</code></td>
+<td><span class="method method-post">POST</span></td>
+<td>需登录</td>
+<td>查询指定比赛详情并返回第几场</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-公众号配置">1. 公众号配置</h2>
+<h3 id="11-post-mppagetconfig">1.1 POST <code>/mp/pa/getConfig</code></h3>
+<p>获取微信 JS-SDK 所需签名配置。免登录。</p>
+<h4 id="请求体">请求体</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td>String</td>
+<td>是</td>
+<td>当前页面完整 URL，<strong>不包含 <code>#</code> 及其后面部分</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data">响应 <code>data</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>appId</code></td>
+<td>String</td>
+<td>微信 AppId，服务端按语言环境选取</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>String</td>
+<td>秒级时间戳</td>
+</tr>
+<tr>
+<td><code>nonceStr</code></td>
+<td>String</td>
+<td>32 位随机字符串</td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>String</td>
+<td>JS-SDK 签名</td>
+</tr>
+</tbody>
+</table>
+<h4 id="示例">示例</h4>
+<p>请求：</p>
+<pre><code class="language-json">{
+  &quot;url&quot;: &quot;https://example.com/club/news?id=45376&quot;
+}
+</code></pre>
+<p>响应：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;appId&quot;: &quot;wx_APPID_PLACEHOLDER&quot;,
+    &quot;timestamp&quot;: &quot;1765872000&quot;,
+    &quot;nonceStr&quot;: &quot;3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c&quot;,
+    &quot;signature&quot;: &quot;SIGNATURE_PLACEHOLDER&quot;
+  },
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<blockquote>
+<p>注意：页面 URL 在 SPA 中容易因路由变化而改变，需在调用 <code>wx.config</code> 前传入当前页完整 URL（去掉 hash）。</p>
+</blockquote>
+<hr />
+<h2 id="2-vod-上传与资源">2. VOD 上传与资源</h2>
+<h3 id="21-post-mpvodgetsignature">2.1 POST <code>/mp/vod/getSignature</code></h3>
+<p>获取腾讯云 VOD 客户端上传签名，供 <code>vod-js-sdk-v6</code> 的 <code>getSignature</code> 回调使用。</p>
+<h4 id="请求">请求</h4>
+<p>无请求体、无查询参数。需要携带 <code>Authorization</code>。</p>
+<h4 id="响应">响应</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>String</td>
+<td>VOD 上传签名字符串（不是对象）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="示例_1">示例</h4>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: &quot;VOD_SIGNATURE_PLACEHOLDER&quot;,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h4 id="前端接入示例">前端接入示例</h4>
+<pre><code class="language-js">const tcVod = new TcVod({
+  getSignature: () =&gt;
+    axios.post('/mp/vod/getSignature').then(res =&gt; res.data.data)
+});
+</code></pre>
+<blockquote>
+<p>注意：控制器源码注释里写的是 <code>r.data.signature</code>，但当前项目统一包在 <code>Result</code> 中，<strong>实际应取 <code>res.data.data</code></strong>。</p>
+</blockquote>
+<h3 id="22-post-mpvoddeletemedia">2.2 POST <code>/mp/vod/deleteMedia</code></h3>
+<p>删除腾讯云 VOD 媒体资源。</p>
+<h4 id="请求体_1">请求体</h4>
+<p>请求体是<strong>原始字符串</strong>，不是 JSON 对象。</p>
+<ul>
+<li><code>application/json</code> 时示例：<code>"vod_file_id_placeholder"</code></li>
+<li><code>text/plain</code> 时示例：<code>vod_file_id_placeholder</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fileId</code></td>
+<td>String</td>
+<td>是</td>
+<td>腾讯云 VOD 文件 ID</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应_1">响应</h4>
+<p><code>data</code> 为 <code>null</code>。</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: null,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<blockquote>
+<p>分享到俱乐部动态的视频由服务端在超过 60 小时后自动清理，前端通常不需要主动调用该接口；仅在用户主动删除等场景使用。</p>
+</blockquote>
+<hr />
+<h2 id="3-俱乐部动态">3. 俱乐部动态</h2>
+<h3 id="31-get-mpclubnewsgetclubnews">3.1 GET <code>/mp/clubNews/getClubNews</code></h3>
+<p>查询 App 端俱乐部动态。</p>
+<h4 id="查询参数">查询参数</h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clubId</code></td>
+<td>Long</td>
+<td>是</td>
+<td>俱乐部 ID</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>Integer</td>
+<td>是</td>
+<td><code>1</code> 今天，<code>2</code> 昨天</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>当前用户 ID</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data_1">响应 <code>data</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>newsList</code></td>
+<td>Array</td>
+<td>动态列表</td>
+</tr>
+<tr>
+<td><code>nowSecond</code></td>
+<td>Long</td>
+<td>服务端当前 Unix 秒</td>
+</tr>
+<tr>
+<td><code>dateStr</code></td>
+<td>String</td>
+<td>本次查询实际使用的日期</td>
+</tr>
+<tr>
+<td><code>lastId</code></td>
+<td>Integer</td>
+<td>本次查询<strong>之前</strong>用户已读到的最后一条动态 id；查询后服务端会推进已读位点</td>
+</tr>
+<tr>
+<td><code>jqcgl_*</code></td>
+<td>Object</td>
+<td>进球成功率荣誉榜，含 <code>_nickname</code> / <code>_image</code> / <code>_score</code> / <code>_days</code></td>
+</tr>
+<tr>
+<td><code>dgzgf_*</code></td>
+<td>Object</td>
+<td>单杆最高分荣誉榜，含同上 4 个字段</td>
+</tr>
+<tr>
+<td><code>jsrs_*</code></td>
+<td>Object</td>
+<td>交手人数荣誉榜，字段同上</td>
+</tr>
+<tr>
+<td><code>pjcgsj_*</code></td>
+<td>Object</td>
+<td>平均出杆时间荣誉榜，字段同上</td>
+</tr>
+<tr>
+<td><code>hscc_*</code></td>
+<td>String</td>
+<td>获胜场次荣誉榜字段组，命名前缀实际为 <code>hscc_</code></td>
+</tr>
+<tr>
+<td><code>dgzq_*</code></td>
+<td>Object</td>
+<td>单杆涨球荣誉榜，字段同上</td>
+</tr>
+</tbody>
+</table>
+<h4 id="newslist-元素公共字段"><code>newsList</code> 元素公共字段</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Long</td>
+<td>动态 id</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>动态关联的主角用户 id</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Integer</td>
+<td>动态类型，见 0.4</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>Long</td>
+<td>Unix 秒时间戳</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>String</td>
+<td>头像</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>String</td>
+<td>标题 / 昵称</td>
+</tr>
+<tr>
+<td><code>title_short</code></td>
+<td>String</td>
+<td>昵称缩写</td>
+</tr>
+<tr>
+<td><code>zan</code></td>
+<td>Long</td>
+<td>点赞数</td>
+</tr>
+<tr>
+<td><code>myZan</code></td>
+<td>Boolean</td>
+<td>当前用户是否已点赞</td>
+</tr>
+<tr>
+<td><code>userRating</code></td>
+<td>Integer</td>
+<td><code>userId</code> 对应用户的最新评级</td>
+</tr>
+<tr>
+<td><code>leftRating</code></td>
+<td>Integer</td>
+<td><code>leftId</code> 对应用户的最新评级（如有）</td>
+</tr>
+<tr>
+<td><code>rightRating</code></td>
+<td>Integer</td>
+<td><code>rightId</code> 对应用户的最新评级（如有）</td>
+</tr>
+</tbody>
+</table>
+<p>各 <code>type</code> 的专属字段见 <code>doc/俱乐部动态消息字段说明.md</code>。</p>
+<h4 id="示例_2">示例</h4>
+<p>请求：</p>
+<pre><code class="language-http">GET /mp/clubNews/getClubNews?clubId=45376&amp;days=1&amp;userId=U10001
+</code></pre>
+<p>响应（节选）：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;newsList&quot;: [
+      {
+        &quot;id&quot;: 1201,
+        &quot;userId&quot;: &quot;U10001&quot;,
+        &quot;type&quot;: 62,
+        &quot;title&quot;: &quot;张三&quot;,
+        &quot;image&quot;: &quot;https://cdn.example.com/avatar.png&quot;,
+        &quot;time&quot;: 1765872000,
+        &quot;url&quot;: &quot;https://vod.example.com/play/xxx.m3u8&quot;,
+        &quot;cover&quot;: &quot;https://cdn.example.com/cover.jpg&quot;,
+        &quot;videoTitle&quot;: &quot;俱乐部分享视频&quot;,
+        &quot;fileId&quot;: &quot;vod_file_id_placeholder&quot;,
+        &quot;duration&quot;: 63,
+        &quot;category&quot;: &quot;分享视频&quot;,
+        &quot;zan&quot;: 3,
+        &quot;myZan&quot;: false,
+        &quot;userRating&quot;: 68,
+        &quot;leftRating&quot;: 71
+      }
+    ],
+    &quot;nowSecond&quot;: 1765872100,
+    &quot;dateStr&quot;: &quot;2026-12-16&quot;,
+    &quot;lastId&quot;: 1198
+  },
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<blockquote>
+<p>注意：小程序端 <code>/mp/selectClubNews</code> 会过滤掉 <code>type=62</code>，App 端本接口不过滤，可正常展示分享视频动态。</p>
+</blockquote>
+<h3 id="32-post-mpclubnewssharevideo">3.2 POST <code>/mp/clubNews/shareVideo</code></h3>
+<p>分享腾讯云 VOD 视频到俱乐部动态。接口只做校验并投递 MQ，实际写动态列表由消费端异步完成。</p>
+<h4 id="请求体_2">请求体</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clubId</code></td>
+<td>Long</td>
+<td>是</td>
+<td>目标俱乐部 ID</td>
+</tr>
+<tr>
+<td><code>fileId</code></td>
+<td>String</td>
+<td>是</td>
+<td>VOD 文件 ID，用于幂等去重</td>
+</tr>
+<tr>
+<td><code>playUrl</code></td>
+<td>String</td>
+<td>是</td>
+<td>视频播放地址</td>
+</tr>
+<tr>
+<td><code>coverUrl</code></td>
+<td>String</td>
+<td>否</td>
+<td>视频封面地址</td>
+</tr>
+<tr>
+<td><code>videoTitle</code></td>
+<td>String</td>
+<td>否</td>
+<td>视频标题</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>Long</td>
+<td>否</td>
+<td>视频时长（秒）</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>String</td>
+<td>否</td>
+<td>分类：包含“集锦”→<code>type=60</code>，包含“单杆”→<code>type=61</code>，留空/其他→<code>type=62</code></td>
+</tr>
+<tr>
+<td><code>score</code></td>
+<td>Integer</td>
+<td>否</td>
+<td>单杆分数，单杆视频场景展示</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>分享人用户 ID</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td>String</td>
+<td>否</td>
+<td>语言环境，默认 <code>zh_CN</code>（继承自 <code>BaseReqVO</code>）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应_2">响应</h4>
+<p><code>data</code> 为 <code>null</code>，表示消息已成功投递 MQ；<strong>不代表动态已经写入列表</strong>。</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: null,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<p>失败示例：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 1,
+  &quot;data&quot;: null,
+  &quot;msg&quot;: &quot;fileId不能为空&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h4 id="示例_3">示例</h4>
+<pre><code class="language-json">{
+  &quot;clubId&quot;: 45376,
+  &quot;fileId&quot;: &quot;vod_file_id_placeholder&quot;,
+  &quot;playUrl&quot;: &quot;https://play.example.com/video.m3u8&quot;,
+  &quot;coverUrl&quot;: &quot;https://img.example.com/cover.jpg&quot;,
+  &quot;videoTitle&quot;: &quot;周五晚上的一杆清台&quot;,
+  &quot;duration&quot;: 95,
+  &quot;category&quot;: &quot;单杆50+&quot;,
+  &quot;score&quot;: 68,
+  &quot;userId&quot;: &quot;user_10001&quot;,
+  &quot;lang&quot;: &quot;zh_CN&quot;
+}
+</code></pre>
+<h4 id="重要说明">重要说明</h4>
+<ol>
+<li><code>category</code> 映射规则：</li>
+<li>包含“集锦” → <code>type=60</code>，前端展示分类固定为“精彩集锦”；</li>
+<li>包含“单杆” → <code>type=61</code>，前端展示分类透传客户端分类；</li>
+<li>其他 / 空 → <code>type=62</code>，前端展示分类固定为“分享视频”。</li>
+<li>同一 <code>fileId</code> 只会入一次俱乐部动态；重复提交由消费端幂等处理。</li>
+<li>分享是异步写库：接口成功只代表 MQ 投递成功，前端不要立即强制刷新列表，建议延迟刷新或下拉刷新。</li>
+<li><code>userId</code>：<strong>VO 注释写的是“由服务端从登录态填充、客户端传值无效”，但当前控制器代码实际强制校验 <code>userId</code> 不为空，且写入动态时使用的就是客户端传入的 <code>userId</code>。前端必须传。该注释与实现不一致，以本文实际行为为准。</strong></li>
+<li>分享视频的 <code>fileId</code> 会进入服务端清理队列，超过 60 小时的 VOD 资源会被自动删除。</li>
+</ol>
+<h3 id="33-post-mpclubnewsgetclubvideonews">3.3 POST <code>/mp/clubNews/getClubVideoNews</code></h3>
+<p>查询指定俱乐部的视频动态。</p>
+<h4 id="请求体_3">请求体</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clubId</code></td>
+<td>Long</td>
+<td>是</td>
+<td>俱乐部 ID</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>Integer</td>
+<td>是</td>
+<td><code>1</code> 今天，<code>2</code> 昨天</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data_2">响应 <code>data</code></h4>
+<p><code>data</code> 是动态对象数组，字段与 <code>getClubNews</code> 的 <code>newsList</code> 中视频类动态一致，但会额外过滤：</p>
+<ul>
+<li>仅保留 <code>type in (60, 61, 62)</code>；</li>
+<li>仅保留 <code>url</code> 非空的动态。</li>
+</ul>
+<p>常见字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Long</td>
+<td>动态 id</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>关联用户 id</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Integer</td>
+<td><code>60</code> / <code>61</code> / <code>62</code></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>String</td>
+<td>播放地址</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>String</td>
+<td>封面地址</td>
+</tr>
+<tr>
+<td><code>videoTitle</code></td>
+<td>String</td>
+<td>视频标题</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>Long</td>
+<td>视频时长（秒）</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>String</td>
+<td>分类</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>Long</td>
+<td>动态时间，Unix 秒</td>
+</tr>
+<tr>
+<td><code>image</code> / <code>title</code> / <code>title_short</code></td>
+<td>String</td>
+<td>分享用户头像、昵称、昵称缩写</td>
+</tr>
+</tbody>
+</table>
+<h4 id="示例_4">示例</h4>
+<p>请求：</p>
+<pre><code class="language-json">{
+  &quot;clubId&quot;: 45376,
+  &quot;days&quot;: 1
+}
+</code></pre>
+<p>响应：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: 1001,
+      &quot;userId&quot;: &quot;user_10001&quot;,
+      &quot;type&quot;: 61,
+      &quot;url&quot;: &quot;https://play.example.com/video.m3u8&quot;,
+      &quot;cover&quot;: &quot;https://img.example.com/cover.jpg&quot;,
+      &quot;videoTitle&quot;: &quot;单杆 68&quot;,
+      &quot;duration&quot;: 95,
+      &quot;category&quot;: &quot;单杆50+&quot;,
+      &quot;time&quot;: 1765872000,
+      &quot;image&quot;: &quot;https://img.example.com/avatar.jpg&quot;,
+      &quot;title&quot;: &quot;张三&quot;,
+      &quot;title_short&quot;: &quot;张三&quot;
+    }
+  ],
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h3 id="34-post-mpclubnewsgetunreadnewscount">3.4 POST <code>/mp/clubNews/getUnreadNewsCount</code></h3>
+<p>查询指定用户在指定日期、指定俱乐部列表中的动态未读数。</p>
+<h4 id="请求体_4">请求体</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>用户 ID</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>Integer</td>
+<td>是</td>
+<td><code>1</code> 今天，<code>2</code> 昨天</td>
+</tr>
+<tr>
+<td><code>clubIds</code></td>
+<td>Long[]</td>
+<td>是</td>
+<td>俱乐部 ID 列表，不能为空</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data_3">响应 <code>data</code></h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clubId</code></td>
+<td>Long</td>
+<td>俱乐部 ID</td>
+</tr>
+<tr>
+<td><code>unreadCount</code></td>
+<td>Integer</td>
+<td>未读动态数</td>
+</tr>
+</tbody>
+</table>
+<h4 id="示例_5">示例</h4>
+<p>请求：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: &quot;user_10001&quot;,
+  &quot;days&quot;: 1,
+  &quot;clubIds&quot;: [45376, 45377]
+}
+</code></pre>
+<p>响应：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: [
+    { &quot;clubId&quot;: 45376, &quot;unreadCount&quot;: 3 },
+    { &quot;clubId&quot;: 45377, &quot;unreadCount&quot;: 0 }
+  ],
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h4 id="当前实现注意">当前实现注意</h4>
+<ul>
+<li>当前服务端计算未读数时，<code>lastId</code>（已读位点）只按 <code>date + userId</code> 存储，<strong>不按 <code>clubId</code> 区分</strong>。因此多个俱乐部共用同一个已读位点。</li>
+<li><code>unreadCount = 当前动态列表长度 - lastId</code>，理论上可能出现负数；前端展示时建议 <code>Math.max(0, unreadCount)</code> 兜底。</li>
+</ul>
+<hr />
+<h2 id="4-用户配置">4. 用户配置</h2>
+<h3 id="41-get-mpusersettingsgetusersettings">4.1 GET <code>/mp/userSettings/getUserSettings</code></h3>
+<p>查询用户配置。</p>
+<h4 id="查询参数_1">查询参数</h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>用户 ID</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data_4">响应 <code>data</code></h4>
+<p><code>data</code> 类型为 <code>TenUserSettings</code>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Long</td>
+<td>配置记录主键</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>用户 ID</td>
+</tr>
+<tr>
+<td><code>shareToNews</code></td>
+<td>Integer</td>
+<td>是否分享到动态：<code>0</code> 否，<code>1</code> 是</td>
+</tr>
+<tr>
+<td><code>createTime</code></td>
+<td>LocalDateTime</td>
+<td>创建时间</td>
+</tr>
+</tbody>
+</table>
+<p>无配置时 <code>data</code> 可能为 <code>null</code>，前端需做空值处理。</p>
+<h4 id="示例_6">示例</h4>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;id&quot;: 12,
+    &quot;userId&quot;: &quot;user_10001&quot;,
+    &quot;shareToNews&quot;: 1,
+    &quot;createTime&quot;: &quot;2026-12-16T10:30:00&quot;
+  },
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h3 id="42-post-mpusersettingsupdateusersettings">4.2 POST <code>/mp/userSettings/updateUserSettings</code></h3>
+<p>新增或更新用户配置。</p>
+<h4 id="请求体_5">请求体</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>用户 ID</td>
+</tr>
+<tr>
+<td><code>shareToNews</code></td>
+<td>Integer</td>
+<td>是</td>
+<td>是否分享到动态：<code>0</code> 否，<code>1</code> 是</td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data_5">响应 <code>data</code></h4>
+<p>字符串 <code>"更新成功"</code>。</p>
+<h4 id="示例_7">示例</h4>
+<p>请求：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: &quot;user_10001&quot;,
+  &quot;shareToNews&quot;: 1
+}
+</code></pre>
+<p>响应：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: &quot;更新成功&quot;,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<hr />
+<h2 id="5-战绩">5. 战绩</h2>
+<h3 id="51-post-mprecordcompetitionwithvideosanditemidx">5.1 POST <code>/mp/record/competitionWithVideosAndItemIdx</code></h3>
+<p>查询指定比赛详情，并在原有 <code>competitionWithVideos</code> 返回基础上增加 <code>itemIdx</code>（第几场），供移动端展示。</p>
+<h4 id="请求体_6">请求体</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>用户 ID</td>
+</tr>
+<tr>
+<td><code>competitionId</code></td>
+<td>String</td>
+<td>是</td>
+<td>比赛 ID</td>
+</tr>
+<tr>
+<td><code>withVideos</code></td>
+<td>Boolean</td>
+<td>否</td>
+<td>保留字段；当前方法内部会强制按“包含视频”查询，前端可不传</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td>String</td>
+<td>否</td>
+<td>语言，默认 <code>zh_CN</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="响应-data_6">响应 <code>data</code></h4>
+<p><code>CompetitionDetailVO</code>，结构与 <code>/mp/record/competitionWithVideos</code> 基本一致，关键字段如下：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>String</td>
+<td>比赛 ID</td>
+</tr>
+<tr>
+<td><code>itemIdx</code></td>
+<td>Integer</td>
+<td>第几场</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>String</td>
+<td>比赛日期（格式化后）</td>
+</tr>
+<tr>
+<td><code>city</code> / <code>club</code> / <code>tableNumber</code></td>
+<td>String</td>
+<td>城市、俱乐部、桌号</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>Integer</td>
+<td>总局数</td>
+</tr>
+<tr>
+<td><code>isWin</code></td>
+<td>Integer</td>
+<td>胜负标识：<code>0</code> 甲方胜，<code>1</code> 乙方胜</td>
+</tr>
+<tr>
+<td><code>aId</code> / <code>aName</code> / <code>aAvatar</code></td>
+<td>String</td>
+<td>甲方 ID、昵称、头像</td>
+</tr>
+<tr>
+<td><code>aScore</code> / <code>aBreak</code> / <code>aPingJi</code> / <code>aShiLiPingJi</code></td>
+<td>Integer</td>
+<td>甲方比赛分、单杆最高、本场评级、实力评级</td>
+</tr>
+<tr>
+<td><code>bId</code> / <code>bName</code> / <code>bAvatar</code></td>
+<td>String</td>
+<td>乙方 ID、昵称、头像</td>
+</tr>
+<tr>
+<td><code>bScore</code> / <code>bBreak</code> / <code>bPingJi</code> / <code>bShiLiPingJi</code></td>
+<td>Integer</td>
+<td>乙方比赛分、单杆最高、本场评级、实力评级</td>
+</tr>
+<tr>
+<td><code>videoStatus</code></td>
+<td>Integer</td>
+<td>视频状态：<code>0</code> 无视频，<code>1</code> 待购买，<code>2</code> 支付但未上传，<code>3</code> 已上传，<code>4</code> 已过期</td>
+</tr>
+<tr>
+<td><code>detailedVideoStatus</code></td>
+<td>Integer</td>
+<td>详细视频状态：<code>0</code> 待解锁，<code>1</code> 制作中，<code>3</code> 已过期，<code>4</code> 制作失败，<code>5</code> 制作完成未查看，<code>6</code> 制作完成已查看，<code>7</code> 没有视频</td>
+</tr>
+<tr>
+<td><code>videoList</code></td>
+<td>Array</td>
+<td>视频列表</td>
+</tr>
+<tr>
+<td><code>expireTime</code></td>
+<td>String</td>
+<td>视频过期时间</td>
+</tr>
+</tbody>
+</table>
+<h4 id="示例_8">示例</h4>
+<p>请求：</p>
+<pre><code class="language-json">{
+  &quot;userId&quot;: &quot;user_10001&quot;,
+  &quot;competitionId&quot;: &quot;comp_20001&quot;
+}
+</code></pre>
+<p>响应（节选）：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;comp_20001&quot;,
+    &quot;itemIdx&quot;: 3,
+    &quot;date&quot;: &quot;2026/12/16 20h30m&quot;,
+    &quot;club&quot;: &quot;示例俱乐部&quot;,
+    &quot;total&quot;: 5,
+    &quot;isWin&quot;: 0,
+    &quot;aScore&quot;: 3,
+    &quot;bScore&quot;: 2,
+    &quot;videoStatus&quot;: 3,
+    &quot;detailedVideoStatus&quot;: 5
+  },
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;count&quot;: 0
+}
+</code></pre>
+<h4 id="当前实现注意_1">当前实现注意</h4>
+<p>服务端为 <code>itemIdx</code> 做的二次列表查询当前未携带比赛筛选条件，<code>itemIdx</code> <strong>可能为空</strong>。前端应做兜底，例如 <code>itemIdx ?? 1</code>，不要把它当作必定返回。</p>
+<hr />
+<h2 id="6-已有接口的兼容变更">6. 已有接口的兼容变更</h2>
+<h3 id="61-get-mpselectclubnews">6.1 GET <code>/mp/selectClubNews</code></h3>
+<p>路径和请求参数不变：</p>
+<pre><code class="language-http">GET /mp/selectClubNews?clubId=45376&amp;days=1&amp;userId=user_10001
+Authorization: Bearer &lt;JWT&gt;
+</code></pre>
+<p>变更点：</p>
+<ul>
+<li>查询逻辑改为与 App 端共用的 <code>IClubNewsService.getClubNews(...)</code>。</li>
+<li>所有动态写入时统一补入 <code>userId</code> 和自增 <code>id</code>。</li>
+<li>小程序端仍会过滤 <code>type=62</code>（分享视频）；App 端 <code>/mp/clubNews/getClubNews</code> 不过滤。</li>
+<li>返回值仍包含 <code>newsList</code>、<code>nowSecond</code>、<code>dateStr</code>、<code>lastId</code>、荣誉榜字段。<code>newsList</code> 每项在查询时会补充 <code>zan</code>（点赞数）和 <code>myZan</code>（当前用户是否点赞）。</li>
+</ul>
+<h3 id="62-post-mprecordsimplestatics">6.2 POST <code>/mp/record/simpleStatics</code></h3>
+<p>请求参数不变：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code></td>
+<td>String</td>
+<td>是</td>
+<td>用户 ID</td>
+</tr>
+<tr>
+<td><code>clientId</code></td>
+<td>String</td>
+<td>是</td>
+<td>客户端 ID</td>
+</tr>
+</tbody>
+</table>
+<p>响应 <code>data</code> 新增字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rating</code></td>
+<td>Integer</td>
+<td>用户当前评级；取不到时为 <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>完整 <code>data</code> 字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>breakScore</code></td>
+<td>Integer</td>
+<td>单杆最高分</td>
+</tr>
+<tr>
+<td><code>activeDays</code></td>
+<td>Integer</td>
+<td>活跃天数</td>
+</tr>
+<tr>
+<td><code>totalMatches</code></td>
+<td>Integer</td>
+<td>总场数</td>
+</tr>
+<tr>
+<td><code>totalVideos</code></td>
+<td>Integer</td>
+<td>总视频数</td>
+</tr>
+<tr>
+<td><code>unViewedVideos</code></td>
+<td>Integer</td>
+<td>未观看视频数</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>Integer</td>
+<td>用户当前评级</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>统计数据源已改从 <code>ITenUserStatsService</code> 读取，<code>rating</code> 来自 <code>IHitInfoService</code>。前端按字段名读取即可，无需感知来源变化。</p>
+</blockquote>
+<hr />
+<h2 id="7-联调建议与已知差异汇总">7. 联调建议与已知差异汇总</h2>
+<table>
+<thead>
+<tr>
+<th>事项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shareVideo.userId</code></td>
+<td>注释与实现冲突；<strong>实际必传</strong>，且写入动态的就是该值。</td>
+</tr>
+<tr>
+<td><code>/mp/vod/getSignature</code> 取值</td>
+<td>签名在 <code>Result.data</code>，不是 <code>Result.signature</code>。</td>
+</tr>
+<tr>
+<td><code>/mp/vod/getSignature</code> 鉴权</td>
+<td>虽然标了 <code>@PermitAll</code>，但安全配置未放行，前端按需要登录处理。</td>
+</tr>
+<tr>
+<td><code>shareVideo</code> 异步性</td>
+<td>接口成功 ≠ 动态已展示；建议延迟或下拉刷新。</td>
+</tr>
+<tr>
+<td><code>getUnreadNewsCount</code></td>
+<td>已读位点不按俱乐部区分，且计数可能为负；前端建议最大为 0。</td>
+</tr>
+<tr>
+<td><code>competitionWithVideosAndItemIdx.itemIdx</code></td>
+<td>当前可能为空，需兜底。</td>
+</tr>
+<tr>
+<td>密钥信息</td>
+<td>服务端密钥不下发前端；本文不包含任何密钥或连接信息。</td>
+</tr>
+</tbody>
+</table>
+  <footer>app_v1.0.3_新增接口说明.md · 生成于 2026-12-18 10:46</footer>
+</main>
+</div>
+<script>
+(function () {
+  var links = {}, current = null;
+  document.querySelectorAll('.sidebar nav a').forEach(function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  function setActive(id) {
+    var a = links[id];
+    if (!a) return;
+    if (current) current.classList.remove('active');
+    a.classList.add('active');
+    current = a;
+  }
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '0px 0px -70% 0px' });
+  document.querySelectorAll('.content h1[id], .content h2[id], .content h3[id]').forEach(function (h) {
+    obs.observe(h);
+  });
+})();
+</script>
+</body>
+</html>
