@@ -1,7 +1,9 @@
 # 斯诺克大师国内App — 数据库完整文档
 
-> **生成日期**: 2026-07-28（最后更新: 2026-10-09）
+> **生成日期**: 2026-07-28（最后更新: 2026-12-23，三期 v1.0.3 补全）
 > **数据来源**: 直接读取 information_schema 字段注释 + 实际数据分析
+> **三期补全依据**: 2026-12-23 实连 SIT 全量 dump（223 表）与本文档基线逐字段比对；快照 `tools/schema_sit.json` / `schema_pre.json`，脚本 `tools/dump_schema_v103.py` / `tools/analyze_schema_v103.py`。三期新增表/字段**以 SIT 为准**（PRE 未同步，见 §10.6）。
+> **口径提示**: 正文各节内嵌记录数与分布统计为 2026-10-09 口径；2026-12-23 刷新值见附录与第十章。
 
 ## 〇、环境连接信息（按环境区分 🔴）
 
@@ -9,6 +11,8 @@
 |------|-----------|--------|------|------|--------------|
 | **测试环境 (SIT)** | `121.40.243.17:3306` | supervisions | linjiakun | `Ljk@123456` | test.supervisions.cn |
 | **预发布环境 (PRE)** | `47.112.30.64:3306` | supervisions | xsj | `W7!7789aef@37` | pre.supervisionsstore.com |
+
+> **三期环境口径（2026-12-23 实测）**：三期新增表/字段（`ten_user_settings`、`ten_user_stats`、`video_order.share_news_time` 等）**仅 SIT 已部署**，PRE 截至 12-23 未同步三期 schema。三期联调/验收口语所称「UAT/测试环境」对应本表 **SIT（test.supervisions.cn）**——dbtools 查询工具与 local_admin 上传监控面板亦指向该环境。
 
 > ⚠️ **DBeaver 连接注意事项**：MySQL 8 的 `caching_sha2_password` 认证 + 非 SSL 连接会报
 > `Public Key Retrieval is not allowed`，URL 需加参数：
@@ -90,7 +94,7 @@ video_list (视频目录)
 | amount | int | 支付金额（分） |
 | transaction_id | varchar(40) | 微信支付订单号 |
 | surplus | int | 1=多余的，同一用户点击多次购买就会产生多次订单 |
-| **video_status** | tinyint | **视频状态**：0=待处理, 1=工控机已生成, 2=工控机未合成 |
+| **video_status** | tinyint | **视频状态（12-23 注释口径）**：0=待生成(url 非空则为已生成), 1=工控机生成失败, 2=移动端未合成, 3=移动端已合成 |
 | remark | varchar(255) | 备注 |
 | upload_time | datetime | 链接上传时间 |
 | left_play_times | int | 剩余播放次数（默认 50） |
@@ -101,12 +105,13 @@ video_list (视频目录)
 | to_club_news | tinyint | 0=不推送, 1=推送到俱乐部动态 |
 | is_viewed | tinyint(1) | 是否已观看：0=未观看, 1=已观看 |
 | view_time | datetime | 首次观看时间 |
-| asked_once | tinyint | 微信是否弹出过询问推送对话框：0=未弹出, 1=已经弹过 |
+| asked_once | tinyint | 微信是否弹出过询问推送对话框：0=未弹出, 1=已经弹过（小程序旧口径；**App 三期每视频询问一次标志实测在 Redis `clubnews:video:asked:{userId}:{id}`**，见 §10.8） |
 | merchant_address_id | int | 商户地址 ID |
-| **pay_channel** | tinyint | **支付渠道**：0=小程序android, 1=小程序ios, 2=app_android, 3=app_ios |
+| **pay_channel** | tinyint | **支付渠道**：0=小程序android, 1=小程序ios, 2=app_android, 3=app_ios；**12-23 实测出现 4(64条)/5(41条) 新值，DB 注释未定义，含义待开发确认（疑似鸿蒙等新渠道，勿臆断）** |
 | **refund_status** | tinyint | **退款状态**：0=未退款, 1=已申请退款, 2=已退款, 3=退款失败 |
 | bin_url | varchar(128) | 视频 bin 文件的 URL |
 | **make_by** | tinyint | **制作方式**：0=未确定, 1=工控机制作, 2=手机端制作 |
+| **share_news_time** | datetime | **分享到俱乐部动态的时间（三期新增 🔴）**：发布至动态成功后写入；video_order 表于 2026-12-22 重建加入该字段，PRE 未同步 |
 | **combo_order_id** | bigint | **视频解锁方式区分字段（核心）**：`IS NULL 或 = 0` → **现金解锁**（直接用微信/IAP支付，不产生视频券）；`IS NOT NULL 且 > 0` → **视频券解锁**（用券抵扣，关联 `video_combo_order.id`，退款只能退券不能退现金）|
 
 #### 视频解锁方式区分（核心业务规则 🔴）
@@ -171,11 +176,11 @@ WHERE vo.user_id = '{user_id}';
 
 **make_by 分布**：
 
-| make_by | 含义 | 数量 |
-|---------|------|------|
-| 0 | 未确定 | 1050 |
-| 1 | 工控机制作 | 166 |
-| 2 | 手机端制作 | 642 |
+| make_by | 含义 | 数量（10-09） | 数量（12-23） |
+|---------|------|------|------|
+| 0 | 未确定 | 1050 | 0（已无该值） |
+| 1 | 工控机制作 | 166 | 1813 |
+| 2 | 手机端制作 | 642 | 1827 |
 
 > **⚠️ 注意**：`video_status` 大部分为 0，与数据库注释不一致。0 可能是历史遗留值或新增的"待解锁"状态。国内 App 本地制作新增的状态目前数据库中尚未出现。
 
@@ -222,6 +227,7 @@ WHERE vo.user_id = '{user_id}';
 | **channel** | int | **渠道类型**：2=H5, 其他值=小程序 |
 | **pay_channel** | tinyint | **支付渠道**：0=android, 1=ios（DB 注释为 0~3 同 video_order，但实际数据只有 0/1） |
 | **refund_status** | tinyint | **退款状态**：0=未退款, 1=已申请退款, 2=已退款, 3=退款失败 |
+| **is_deleted** | tinyint | **逻辑删除（三期新增）**：0-未删除，1-已删除 |
 
 > **⚠️ 注意**：`channel` 字段注释为"2=H5, 其他值=小程序"，**没有 App 的值**。App 端购买记录可能需要后端新增渠道值。`pay_channel` 数据库注释定义为 0~3（同 video_order），但实际数据只有 0（2462条）和 1（63条），历史数据均为小程序。
 
@@ -332,6 +338,7 @@ WHERE vo.user_id = '{user_id}';
 |------|------|------|
 | id | bigint unsigned | 自增主键 |
 | video_id | bigint unsigned | 视频 ID（video_list 的 ID） |
+| **video_order_id** | int unsigned | **视频订单主键（三期新增）**：关联 video_order.id |
 | **client_id** | varchar(64) | **客户端唯一标识（手机设备的 UDID）** |
 | **status** | tinyint unsigned | **客户端视频状态**（见下表） |
 | created_at / updated_at | datetime | 创建/更新时间 |
@@ -350,11 +357,16 @@ WHERE vo.user_id = '{user_id}';
 | 7 | **制作完成** | 成品视频已生成，可播放 | 制作成功，请至App内查看 |
 | 8 | 已过期 | 视频已过期 | 已过期 |
 | 9 | **重新制作** | APP端新增状态 | 未明确（小程序端无对应状态） |
-| 12 | **未知状态** | 数据库中 10 条记录，无注释定义 | — |
+| 10 | **未知状态** | 12-23 实测 6 条，注释未定义，待确认 | — |
+| 12 | **未知状态** | 12-23 实测 26 条，无注释定义 | — |
+| 14 | **再次制作下载失败** | 已经制作成功过，再次制作下载失败（三期新增，DB 注释定义） | — |
+| 15 | **再次制作制作失败** | 已经制作成功过，再次制作制作失败（三期新增，DB 注释定义） | — |
 
-> **⚠️ 状态体系不统一**：APP 端 `video_client_status.status` 有 11 种（0~9,12），小程序端 `video_list.status` 只有 3 种（0=待剪辑, 1=已购买, 2=已删除），订单端 `video_order.video_status` 只有 2 种（1=工控机已生成, 2=工控机未合成）。三套状态枚举完全不同，是 APP↔小程序状态同步问题的根源。
+> **⚠️ 状态体系不统一**：APP 端 `video_client_status.status` 有 **14 种（0~10,12,14,15）**，小程序端 `video_list.status` 只有 3 种（0=待剪辑, 1=已购买, 2=已删除），订单端 `video_order.video_status` 注释 4 种（0待生成/1工控机生成失败/2移动端未合成/3移动端已合成）。三套状态枚举完全不同，是 APP↔小程序状态同步问题的根源。
 
-> **️ 数据库实际缺失**：status=0(待解锁)、1(已解锁等待上传)、8(已过期) 的记录在数据库中不存在，实际只有 2/3/4/5/6/7/9/12。
+> **️ 数据库实际缺失**：status=0(待解锁)、1(已解锁等待上传)、8(已过期) 的记录在数据库中不存在，12-23 实际有 2/3/4/5/6/7/9/10/12/14/15。
+
+> **查询模板提示**：§9 各 SQL 的 CASE 映射未含 10/14/15，遇新值会显示 NULL，核对时自行补映射。
 
 ### 2.11 video_event — 视频播放事件表（1820 条，埋点）
 
@@ -362,7 +374,7 @@ WHERE vo.user_id = '{user_id}';
 |------|------|------|
 | id | bigint | 自增主键，事件 ID |
 | **type** | tinyint | **事件类型**：1=播放 |
-| **from_type** | tinyint | **事件来源**：1=工控机, 2=小程序 |
+| **from_type** | tinyint | **事件来源**：1=工控机, 2=小程序, **3=移动端（App，已落地）** |
 | **from_device** | varchar(128) | **事件来源设备**：工控机=devicesn, 小程序=userId |
 | video_id | bigint | 视频来源 ID |
 | event_time | datetime | 事件时间 |
@@ -370,7 +382,7 @@ WHERE vo.user_id = '{user_id}';
 | play_ms | bigint | 播放时长（ms） |
 | create_time | datetime | 创建时间 |
 
-> **⚠️ 注意**：当前 `from_type` 只有 1（工控机）和 2（小程序），**缺少 App 端的来源值（3）**。国内 App 的埋点需要新增 `from_type=3`。
+> **✅ 12-23 实测**：`from_type=3`（移动端）已落地（3074 条），2=190 条，1（工控机）当前 0 条。App 播放埋点按 3 核对。
 
 ### 2.12 video_promotion — 视频促销活动表
 
@@ -742,7 +754,10 @@ video_client_status.status 完整状态机:
     └→ 6 (制作失败) ← 失败
   8 (已过期) ← 任何阶段超时（48h/90d/缓存清除）
   9 (重新制作) ← APP端新增状态
-  12 (未知状态) ← 数据库 10 条记录，无注释定义
+  10 (未知状态) ← 12-23 实测 6 条，注释未定义
+  12 (未知状态) ← 无注释定义
+  14 (再次制作下载失败) ← 曾制作成功，再次制作时下载失败（三期）
+  15 (再次制作制作失败) ← 曾制作成功，再次制作时制作失败（三期）
 ```
 
 ### 5.3 支付渠道区分
@@ -753,6 +768,7 @@ video_order.pay_channel:
   1 = 小程序 ios
   2 = app_android       ← 国内 App 安卓端应写入此值
   3 = app_ios           ← 国内 App iOS 端应写入此值
+  4/5 = 12-23 实测新值（64/41 条），注释未定义，含义待开发确认（疑似鸿蒙）
 
 video_combo_order.pay_channel:
   0 = android
@@ -805,7 +821,7 @@ video_price.discount / video_promotion.discount:
 
 | 项目 | 详情 |
 |------|------|
-| **发现** | `video_client_status.status` 有 11 个状态值（0~9,12） |
+| **发现** | `video_client_status.status` 有 14 个状态值（0~10,12,14,15；14/15 为三期「再次制作」失败态） |
 | **意义** | 这是 App 本地制作的核心状态跟踪表 |
 | **建议** | 测试用例应覆盖完整状态流转：0→1→2→3→5→7（正常）、3→4（下载失败）、5→6（制作失败） |
 
@@ -813,9 +829,9 @@ video_price.discount / video_promotion.discount:
 
 | 项目 | 详情 |
 |------|------|
-| **问题** | `from_type` 只有 1（工控机）和 2（小程序） |
-| **影响** | App 端播放埋点无法区分来源 |
-| **建议** | 后端新增 `from_type=3` 表示 App 端 |
+| **问题** | ~~`from_type` 只有 1 和 2~~ → **12-23 实测 3=移动端已落地（3074 条）** |
+| **影响** | 已解决；1（工控机）当前 0 条 |
+| **建议** | App 播放埋点用例按 `from_type=3` 核对 |
 
 ### 6.4 🟡 video_combo_order.channel 缺少 App 值
 
@@ -846,11 +862,11 @@ video_price.discount / video_promotion.discount:
 |------|------|
 | video_combo.price | 值为100/101/102分，与PRD的9.9/29.9/118.8元不符 |
 | video_order.video_status | 大量为0，与注释（1=已生成,2=未合成）不一致；实际只有 0 和 2 两个值 |
-| video_event.from_type | 只有2，缺工控机的1和App的3（App开发中） |
+| video_event.from_type | 12-23：2=190、3=3074（App 已落地）；1 当前 0 条 |
 | discount=10 | 是1折非9折（折后百分比） |
-| **三套状态体系不统一** | APP端`video_client_status`有11种(0~9,12)，小程序端`video_list`只有3种(0/1/2)，订单端`video_order`只有2种(0/2)。同一视频在不同表状态不同，是APP↔小程序状态同步问题的根源 |
+| **三套状态体系不统一** | APP端`video_client_status`有14种(0~10,12,14,15)，小程序端`video_list`只有3种(0/1/2)，订单端`video_order`注释4种(0~3)。同一视频在不同表状态不同，是APP↔小程序状态同步问题的根源 |
 | **video_list 缺少细粒度状态** | 小程序无法区分制作中/制作失败/已过期/重新制作，所有已购买视频统一显示 status=1 |
-| **video_client_status 缺失 0/1/8** | 数据库中无 status=0(待解锁)、1(已解锁等待上传)、8(已过期) 的记录，实际只有 2/3/4/5/6/7/9 |
+| **video_client_status 缺失 0/1/8** | 数据库中无 status=0(待解锁)、1(已解锁等待上传)、8(已过期) 的记录，12-23 实际有 2/3/4/5/6/7/9/10/12/14/15 |
 | **status=9 重新制作** | 数据库有注释和10条数据，但小程序端无对应状态，APP↔小程序同步时可能丢失 |
 
 ---
@@ -874,6 +890,11 @@ video_price.discount / video_promotion.discount:
 | 用户登录授权 | ten_user_auth, ten_user_license | auth_type(1~4), lience_version |
 | 用户信息 | ten_user_ext, ten_user_res | enable_challenge, anonymous, status |
 | APP日志 | app_devinfo, app_optlog | dev_id, opt_type, opt_time |
+| 自动分享开关（三期） | ten_user_settings | share_to_news (0/1 默认0) |
+| 发布至动态（三期） | video_order | share_news_time, to_club_news, asked_once |
+| 俱乐部动态开关（三期） | mer_merchant_address | mp_show_news (0/1) |
+| 全国榜（三期） | ten_competition_daymax, ten_inning_check_rank_all, ten_user_stats | win_count/all_count, break_score+status, active_days/total_matches |
+| 我的数据单位（三期） | ten_inning_detail | foul_times, score_punish, hit_time_avg |
 
 ---
 
@@ -894,7 +915,8 @@ video_price.discount / video_promotion.discount:
 
 | 表名 | 说明 | 关键字段 |
 |------|------|---------|
-| mer_merchant_address | 俱乐部门店 | id, name（俱乐部名称）, merchant_id（法人id→mer_merchant）, address, club_status(1=正常/2=已终止), is_video(1=开通视频) |
+| mer_merchant_address | 俱乐部门店 | id, name（俱乐部名称）, merchant_id（法人id→mer_merchant）, address, club_status(1=正常/2=已终止), is_video(1=开通视频), **mp_show_news(0不显示/1显示 俱乐部动态开关🔴)**, video_upload_node_id(视频上传节点，默认1重庆), longitude/latitude, prov_id/city_id/area_id |
+| mer_merchant_address_ext | 俱乐部扩展（三期新增表） | merchant_address_id, delay_offset_day（逾期延迟显示天数，默认0） |
 | dev_device_info | 设备主表 | id, device_sn（设备序列号）, merchant_address_id（俱乐部id）, snooker_number（球桌编号）, box_id（工控机id）, android_id（电视id）, client_device_id |
 | ten_competition | 斯诺克场数据 | id（比赛id）, deviceinfo_id（设备id→dev_device_info.id）, merchant_address_id（球房id）, table_number（球桌号）, begin_time/end_time, invalid(0=有效) ⚠️ 无 create_time 列 |
 | ten_competition3 | 追分模式场数据 | 同上结构 |
@@ -1821,21 +1843,184 @@ WHERE tu.id = '{user_id}';
 
 ---
 
+## 十、三期（v1.0.3）新增表与字段（2026-12-23 实连补全）
+
+> 基线：SIT 全量 information_schema（223 表）与本文档 10-09 基线逐字段比对。记录数为 12-23 SIT 估值（information_schema.TABLE_ROWS）。
+> 对照需求：`iter-v1.0.3-第三期/斯诺克大师APPv1.0.3产品需求文档 (1).md`、`v1.0.3需求分析与疑问清单.md` §9 技术缺口、`app_v1.0.3_新增接口说明.html`。
+
+### 10.1 新表总览（文档 10-09 基线之后新建）
+
+| 表 | 建表时间 | 记录数 | 用途 / 对应三期功能 |
+|----|---------|--------|--------------------|
+| **ten_user_settings** | 12-12 | 1 | 自动分享开关 `share_to_news`（PRD §3-4 设置项；接口 `/mp/userSettings/*` 的 shareToNews） |
+| **ten_user_stats** | 10-12 | 229,215 | 用户维度统计：活跃天数/总场数/最高单杆（记录页顶部两字段、`simpleStatics` 数据源 ITenUserStatsService） |
+| **ten_competition_daymax** | 10-29 | 26,686 | 每用户每天每俱乐部场数/胜数 → **全国胜率榜**数据源 |
+| **ten_inning_check** | 10-30 | 159,267 | 单杆排行底表（含审核 status） |
+| **ten_inning_check_daymax** | 10-30 | 2,365,182 | 每用户每天每俱乐部最高单杆 → 俱乐部单杆榜 |
+| **ten_inning_check_rank_all** | 12-01 | 178,537 | **全国单杆榜**统计表 |
+| **ten_inning_detail** | 10-28 | 739,616 | 局详情统计（犯规/罚分/命中率/出杆时间 → 我的数据「次/局、分/局」单位修改、能力图动效） |
+| **mer_merchant_address_ext** | 11-04 | 3 | 俱乐部扩展：delay_offset_day 逾期延迟显示 |
+| ad_box_current | 12-03 | 57 | 工控机上报广告信息（工控机侧，非 App 三期功能） |
+| ad_box_mismatch | 12-17 | 35 | 广告实际播放与投放不一致记录 |
+| live_restart_task | 11-07 | 216 | 重启直播程序任务（status：1已下发 2重启中 3成功 4失败 5超时） |
+| sys_user | 12-22 | 28 | 后台用户管理（expire_date 账号有效期，NULL=永久） |
+| sys_user_expire_log | 12-22 | 11 | 后台账号有效期修改记录 |
+| shell_test | 12-03 | 0 | 空测试表，可忽略 |
+
+### 10.2 核心新表结构
+
+**ten_user_settings**（自动分享开关；接口 camelCase `shareToNews` ↔ DB snake_case `share_to_news`）
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | bigint unsigned | 自增id |
+| user_id | varchar(36) | 用户id |
+| share_to_news | tinyint | 是否发送到俱乐部动态，0否1是，**默认0（关）**——与 PRD「默认关」一致 |
+| create_time | datetime | 默认 now() |
+
+**ten_user_stats**
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | bigint unsigned | 自增id |
+| user_id | varchar(36) | 用户id |
+| max_break_score | int | 最高历史单杆分，默认0 |
+| total_matches | int | 总场数，默认0 |
+| active_days | int | 活跃天数，默认0 |
+| statistics_time | datetime | 统计时的时间 |
+| create_time | datetime | 创建时间 |
+
+**ten_competition_daymax**（胜率榜）
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | bigint | 主键 |
+| userId | varchar(36) | 用户ID（**驼峰命名**，注意与他表 user_id 不同） |
+| day | date | 日期 |
+| merchant_address_id | int | 俱乐部id |
+| area_parent_id | int | 俱乐部地区上一级（区→市），省/市排名聚合用 |
+| client_type | int | 0自动计分，1斯诺克手动，2黑八手动 |
+| all_count | int | 总场次数 |
+| win_count | int | 赢得场次数 |
+
+**ten_inning_check / ten_inning_check_daymax / ten_inning_check_rank_all**（三表字段完全一致，20 列）
+
+`id, create_time, create_user, inning_id, competition_id, user_id, prov, city, area, country_id, prov_id, city_id, area_id, merchant_address_name, table_number(桌号), device_info_id, start_time(比赛时间), break_score(单杆), status, client_type`
+
+- **status**：0待审核显示，1审核通过，2不通过 —— 榜单是否过滤待审核数据，执行时实测
+- **client_type**：0自动，1手动
+
+**ten_inning_detail**（局详情统计，关键列）
+
+`inning_id, user_id, break_score(单杆最高), foul_times(犯规次数), goal_success_rate(命中率%), hit_num(击球数), hit_time_avg(平均出杆时间), match_score(总得分), score, score_punish(罚分数), ball_seq(比赛图谱text), red_success_rate, color_success_rate, ball_num(进球数), far_success_rate(长台命中率), break_50_times, break_100_times, turnovers(失误次数), score_times(上手次数), far_attack_rate, aroundball_rate(走位成功率), rest_rate(架杆成功率), table_time(台面时长秒)`
+
+**mer_merchant_address_ext**
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| merchant_address_id | int | 俱乐部id |
+| delay_offset_day | int | 逾期延迟日期，默认0（如=3 则 3 号及之前不显示逾期，4 号起显示） |
+
+### 10.3 既有表三期新增字段 🔴
+
+| 表 | 新字段 | 类型 | 说明 |
+|----|--------|------|------|
+| video_order | **share_news_time** | datetime | 分享到俱乐部动态的时间（12-22 表重建加入；PRE 未同步） |
+| video_client_status | **video_order_id** | int unsigned | 视频订单主键，关联 video_order.id |
+| video_combo_order | **is_deleted** | tinyint | 逻辑删除：0-未删除，1-已删除 |
+| mer_merchant_address | **mp_show_news** | tinyint | 小程序是否显示俱乐部动态，0不显示1显示（v3.8.8 俱乐部开关；三期 App 缺省页沿用基线，B45③） |
+| mer_merchant_address | video_upload_node_id | int | 视频上传节点ID，默认1重庆节点 |
+
+### 10.4 其他既有表未记字段补全（非三期专属，基线遗漏）
+
+- **ten_competition**：left_id/right_id/left_id3/right_id3、is_win、total_frame、total_time_cost、player_index_first（先开球方）、player_index_handicap（让分方）、score_handicap（让分值）、voice、match_id（→ten_match）、client_type（0自动计分1斯诺克手动2黑八手动）、back_added（1后台手动添加）、waiver（0无弃权1甲方弃权2乙方弃权）、version（乐观锁）、device_version。**仍无 create_time 列**（12-23 复核确认）。
+- **dev_device_info**：status（0正常1维修中2已迁移3报废）、bind_status（1绑定中2已解绑）、use_status（1未使用2使用中3已撤回4维修中）、type（0工控机3安卓斯诺克4安卓黑八）、remote_video（**1=开通服务端生成视频，0=工控机生成**）、live_status（1未连接2已连接未直播3直播中）、sale_type、device_version、last_online_time、expiration_time、activation_time、upgrade_time、update_status（2冻结暂停升级）、ball_type、sys_type、is_live、combo_id、sale_channel、client_type、activated_product 等（全量见快照）。
+- **mer_merchant_address**：country_id/prov_id/city_id/area_id、longitude/latitude、status（0,1待审核3审核通过2不通过）、snooker_num/pool_eight_num/nine_ball、opening_time、club_opening_time、store_no、salesperson、version 等。
+- **pay_cash_order**：mch_group_id/mch_type/mch_user_id（收款方信息）。
+- **ten_user_favorite_event**：userId1/userId2。
+
+### 10.5 三期数据源结论（回填需求分析 §9 技术缺口）
+
+1. **全国胜率榜** ← `ten_competition_daymax`（win_count/all_count；area_parent_id 供市/省聚合）。
+2. **全国单杆榜** ← `ten_inning_check_rank_all`；俱乐部单杆榜 ← `ten_inning_check_daymax`；底表 `ten_inning_check` 带审核 status。
+3. **记录页顶部两字段** ← `ten_user_stats.active_days/total_matches`（后端缓存10min，B3/B46 口径）。
+4. **动态/荣誉榜仍存 Redis**（clubnews/clubtop TTL 3天，需求分析 §2.12）：本次 dump **未发现 MySQL 动态落库新表** → 超 3 天历史动态不可查（与图鉴一致）。
+5. **精彩回放**：未发现独立新表；推测复用 video_order/video_source 链路、`share_news_time` 记录分享时间；**生产 type 值与「数据没问题才发布」校验规则仍待联调确认**（§9#4 未完全关闭）。
+6. **评级全国榜**：ten_user_stats 无 rating 字段；接口文档 rating 来自 IHitInfoService → 数据源仍待开发确认。
+
+### 10.6 双环境差异（2026-12-23）
+
+- **SIT 独有表**：ten_user_settings、ten_user_stats、sys_user_expire_log、device_usage_daily、ten_user_barchart、ten_participants、shell_test、test222
+- **PRE 独有表**：ten_score_test、test、tmp_user_matches_2025、tmp_user_opponent_counts_2025
+- **字段级差异**：`video_order.share_news_time`、`sys_user.expire_date` 仅 SIT 有
+
+### 10.7 数据分布实测（2026-12-23，刷新 10-09 基线）
+
+| 项 | 12-23 实测 | 说明 |
+|----|-----------|------|
+| video_order.pay_channel | 0=1276, 1=392, 2=1339, 3=528, **4=64, 5=41** | App 2/3 已有大量数据；4/5 注释未定义，待开发确认 |
+| video_order.make_by | 1=1813, 2=1827 | 0（未确定）已无数据 |
+| video_order.share_news_time 非空 | 6 | 发布至动态链路已有真实数据 |
+| video_order.to_club_news | 0=3529, 1=111 | |
+| video_order.asked_once | 0=3352, 1=288 | |
+| video_client_status.status | 2=588, 3=1288, 4=221, 5=413, 6=353, 7=2909, 9=12, 10=6, 12=26, **14=49, 15=19** | 三期「再次制作」失败态已有数据 |
+| video_event.from_type | 2=190, **3=3074** | App=3 已落地 |
+| ten_user_settings | 3 行：2 行 share_to_news=1；测试用户B（57d703dc…）=0（12-23 新建） | 默认关有实测 |
+| mer_merchant_address.mp_show_news | 1=138, 0=3 | 俱乐部开关默认开 |
+| ten_inning_check.status | 0=148351, 1=4477, 2=5892 | 绝大多数待审核；榜单是否过滤 status 执行时实测 |
+| ten_user_stats.statistics_time | 最新 2026-10-27 23:59:59 | 疑似 SIT 统计任务未跑（每日批量口径），执行时核实刷新链路 |
+| video_list.category | 无含「回放」的分类 | 精彩回放不走 video_list category，数据模型仍待确认 |
+| ten_competition_daymax | 测试数据含未来日期（如 12-30） | 造数/核对榜单时注意 |
+
+### 10.8 Redis 实测（2026-12-23，俱乐部动态/荣誉榜/询问标志）
+
+> 连接：`121.40.243.17:6379`，db `0`，密码 `m903dq2EI822s`（后端提供）。客户端 redis-py 8.1.0（本次安装）；只读探针 `tools/redis_clubnews_probe.py`（仅 PING/SCAN/TYPE/TTL/LRANGE/GET/SCARD）。
+
+**键清单（clubnews* 共 475 键 + clubtop 20 键）**
+
+| Key 模式 | 类型 | 实测数量 | TTL 实测 | 说明 |
+|----------|------|---------|---------|------|
+| `clubnews:{clubId}:{yyyy-MM-dd}` | List | 7 | **≈3天**（259074s） | 动态消息列表，元素为 JSON |
+| `clubnews:{clubId}:{date}-id` | String | 3 | — | 消息自增 id |
+| `clubnews:{clubId}:{date}:zan:{id}` | Set | 6 | **-1 永久** | 点赞用户集合，scard=赞数 |
+| `clubnewsReadLLastId:{date}:{userId}` | String | 458 | **-1 永久** | 已读位点，**键无 clubId 维度**（跨俱乐部共用，与接口文档一致） |
+| `clubnews:video:asked:{userId}:{id}` | String | 1 | **-1 永久** | **App 每视频仅询问一次标志**（值=1；实测尾号 14684，语义待确认，疑似视频/订单 id） |
+| `clubtop:Max:{1~6}:{clubId}:{date}` | String | 20 | **≈3天** | 荣誉榜 ClubTop 对象（clubId/day/topType/userId/nickname/headimage/score/topDays） |
+
+**动态 type 实测**：抽样 7 个 List 共 20 种 type 齐全（1~12、15、23、50~52、60、61、62），与图鉴一致；**未见精彩回放独立新 type**（62=分享视频有 4 条真实数据）→ 回放 type 值仍待联调确认。
+
+**视频类字段差异（实测字段集）**：
+- **type60 精彩集锦**：url/cover/score/orderId/unionId/category/inningTime/hide + 公共字段；**无 duration/fileId/videoTitle**
+- **type61 单杆视频**：60 的基础上 + duration/fileId/videoTitle
+- **type62 分享视频**：url/cover/duration/fileId/videoTitle/category/score/hide；**无 orderId/unionId/inningTime**
+- `inningTime` 为字符串 `"MM/dd HH:mm"`（如 "12/23 17:58"），非 epoch
+
+**序列化坑 🔴**：元素为 Jackson 带类型 JSON——标量字段包成 `["java.lang.Long", 1798040710]`、clubtop 值包成 `["com.supervisions.entity.mp.ClubTop", {...}]`。直读 Redis 核对 time/id 时必须解包取 `[1]`，否则比较全错。
+
+**结论**：
+1. 动态/荣誉榜**确无 MySQL 落库**（与 §10.5#4 互证）：超 3 天历史动态不可查；已读位点/点赞/询问标志永久保留。
+2. App「每视频仅首次播放询问一次」（B44③）的落点 = **Redis asked 键**，而非 MySQL `asked_once`（后者仍有 288 条=1，小程序旧口径）；两者关系待开发明确。
+3. 已读位点值=列表长度（实测 20/19/9），与 `getUnreadNewsCount` 口径（unread=len-lastId、可能为负）吻合。
+
+---
+
 ## 附录：表结构快速参考
+
+> 记录数 2026-12-23 刷新（SIT information_schema 估值）。
 
 | 表名 | 记录数 | 核心用途 |
 |------|--------|---------|
-| video_list | 2,573 | 视频目录/元数据 |
-| video_order | 1,768 | 视频解锁订单 |
+| video_list | 6,123 | 视频目录/元数据 |
+| video_order | 3,564 | 视频解锁订单（含三期 share_news_time） |
 | video_combo | 3 | 套餐定义 |
-| video_combo_order | 2,428 | 套餐订单 |
-| video_coupon_record | 702 | 视频券记录 |
-| video_event | 1,820 | 播放事件埋点 |
+| video_combo_order | 2,683 | 套餐订单（含三期 is_deleted） |
+| video_coupon_record | 1,655 | 视频券记录 |
+| video_event | 2,965 | 播放事件埋点 |
 | video_price | 59 | 定价规则 |
-| video_refund | 75 | 退款记录 |
+| video_refund | 405 | 退款记录 |
 | video_source | 58 | 原片地址 |
-| video_client_status | 2,768 | 客户端状态（0~9,12 共 11 个状态） |
-| video_promotion | — | 促销活动 |
+| video_client_status | 5,545 | 客户端状态（0~10,12,14,15 共 14 个状态；含三期 video_order_id） |
+| video_promotion | 0 | 促销活动 |
 | video_list_found | 45 | 视频过期找回记录 |
 | video_black_club | 99 | 视频黑名单俱乐部 |
 | video_price_apply | 0 | 优惠价格应用记录 |
@@ -1843,17 +2028,34 @@ WHERE tu.id = '{user_id}';
 | pay_refund | 0 | 支付退款 |
 | pay_cash_order | 214 | 现金支付订单 |
 | aggregate_pay_order | 331 | 综合支付订单（新支付系统） |
-| pay_user | 195 | 用户资产/余额 |
+| pay_user | 192 | 用户资产/余额 |
 | pay_user_balance_log | 733 | 用户资产流水 |
-| ten_user_ext | 209 | 用户扩展信息（位置、隐私设置） |
-| ten_user_auth | 71 | 用户授权登录（微信/Apple/Google） |
-| ten_user_favorite_event | 1,622 | 用户收藏视频事件 |
+| ten_user_ext | 231 | 用户扩展信息（位置、隐私设置） |
+| ten_user_auth | 109 | 用户授权登录（微信/Apple/Google） |
+| ten_user_favorite_event | 2,113 | 用户收藏视频事件 |
 | ten_user_favorite_shot | 350 | 用户收藏精彩片段 |
-| ten_user_license | 432 | 用户隐私协议同意记录 |
-| ten_user_prompt | 167 | 用户提示（约战提示等） |
+| ten_user_license | 430 | 用户隐私协议同意记录 |
+| ten_user_prompt | 162 | 用户提示（约战提示等） |
 | ten_user_res | 12,006 | 用户头像资源 |
 | app_devinfo | 103 | APP设备信息 |
-| app_optlog | 6,037 | APP操作日志 |
+| app_optlog | 7,938 | APP操作日志 |
+| **ten_user_settings** | 3（实测 COUNT） | 三期：自动分享开关 share_to_news |
+| **ten_user_stats** | 229,215 | 三期：用户统计（活跃天数/总场数/最高单杆） |
+| **ten_competition_daymax** | 26,686 | 三期：全国胜率榜数据源 |
+| **ten_inning_check** | 159,267 | 三期：单杆排行底表（审核 status） |
+| **ten_inning_check_daymax** | 2,365,182 | 三期：俱乐部单杆榜（每天每俱乐部最高单杆） |
+| **ten_inning_check_rank_all** | 178,537 | 三期：全国单杆榜 |
+| **ten_inning_detail** | 739,616 | 三期：局详情统计（犯规/罚分/命中率等） |
+| **mer_merchant_address_ext** | 3 | 三期：俱乐部扩展（逾期延迟） |
+| mer_merchant_address | 139 | 俱乐部门店（含 mp_show_news 动态开关） |
+| dev_device_info | 1,627 | 设备主表 |
+| ten_competition | 26,075 | 斯诺克场数据 |
+| ten_inning | 88,546 | 局记录 |
+| ad_box_current | 57 | 工控机广告上报 |
+| ad_box_mismatch | 35 | 广告播放不一致记录 |
+| live_restart_task | 216 | 重启直播程序任务 |
+| sys_user | 28 | 后台用户管理 |
+| sys_user_expire_log | 11 | 后台账号有效期修改记录 |
 
 ### 关键字段速查
 
@@ -1877,3 +2079,8 @@ WHERE tu.id = '{user_id}';
 | ten_user_license | union_id | — | — |
 | ten_user_prompt | user_id | prompt_type (1) | — |
 | ten_user_res | user_id | status (0/1/2) | — |
+| ten_user_settings | user_id | share_to_news (0/1) | — |
+| ten_user_stats | user_id | — | — |
+| ten_competition_daymax | userId（驼峰） | — | — |
+| ten_inning_check* | user_id | status (0待审核/1通过/2不通过) | — |
+| mer_merchant_address | id | mp_show_news (0/1) | — |
