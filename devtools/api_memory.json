@@ -64,5 +64,30 @@
     },
     "description": "",
     "discovered_at": "2026-11-30 17:58:16"
+  },
+  "POST [测试] /mp/clubNews/getUnreadNewsCount?lang=zh_CN": {
+    "url": "https://test.supervisions.cn/mp/clubNews/getUnreadNewsCount?lang=zh_CN",
+    "method": "POST",
+    "path": "/mp/clubNews/getUnreadNewsCount?lang=zh_CN",
+    "env": "test",
+    "data": {
+      "clubIds": [
+        49491
+      ],
+      "days": 1,
+      "userId": "57d703dc-659a-4474-898e-b75efa1f2e0a",
+      "lang": "zh_CN"
+    },
+    "description": "",
+    "discovered_at": "2026-12-24 16:42:13"
+  },
+  "GET [测试] /mp/userSettings/getUserSettings?userId=57d703dc-659a-4474-898e-b75efa1f2e0a&lang=zh_CN": {
+    "url": "https://test.supervisions.cn/mp/userSettings/getUserSettings?userId=57d703dc-659a-4474-898e-b75efa1f2e0a&lang=zh_CN",
+    "method": "GET",
+    "path": "/mp/userSettings/getUserSettings?userId=57d703dc-659a-4474-898e-b75efa1f2e0a&lang=zh_CN",
+    "env": "test",
+    "data": null,
+    "description": "",
+    "discovered_at": "2026-12-26 15:11:52"
   }
 }

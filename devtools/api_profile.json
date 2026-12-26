@@ -575,5 +575,158 @@
     "replay_count": 1,
     "class": "small",
     "updated_at": "2026-11-30 17:58:16"
+  },
+  "POST [测试] /mp/record/competitionListWithVideos": {
+    "sizes": [
+      43891,
+      43891,
+      43891,
+      43891,
+      41749
+    ],
+    "size_max": 43891,
+    "samples": 5,
+    "trunc_count": 4,
+    "replay_count": 5,
+    "class": "unstable",
+    "updated_at": "2026-12-26 15:12:18"
+  },
+  "POST [测试] /mp/coupon/queryCouponList": {
+    "sizes": [
+      281,
+      281,
+      281,
+      281,
+      281
+    ],
+    "size_max": 281,
+    "samples": 5,
+    "trunc_count": 0,
+    "replay_count": 0,
+    "class": "small",
+    "updated_at": "2026-12-26 15:12:17"
+  },
+  "POST [测试] /mp/event/track": {
+    "sizes": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "size_max": 76,
+    "samples": 6,
+    "trunc_count": 0,
+    "replay_count": 0,
+    "class": "small",
+    "updated_at": "2026-12-26 15:12:17"
+  },
+  "POST [测试] /mp/record/inningList": {
+    "sizes": [
+      1898,
+      1898,
+      1898
+    ],
+    "size_max": 1898,
+    "samples": 3,
+    "trunc_count": 0,
+    "replay_count": 3,
+    "class": "small",
+    "updated_at": "2026-12-24 16:43:15"
+  },
+  "POST [测试] /video/videoClient/myVideos/processingV2": {
+    "sizes": [
+      909126,
+      909126,
+      909126,
+      909126,
+      909126
+    ],
+    "size_max": 909126,
+    "samples": 5,
+    "trunc_count": 3,
+    "replay_count": 5,
+    "class": "unstable",
+    "updated_at": "2026-12-24 16:43:16"
+  },
+  "POST [测试] /video/videoinfo/competitionVideos": {
+    "sizes": [
+      17941,
+      17941,
+      17941
+    ],
+    "size_max": 17941,
+    "samples": 3,
+    "trunc_count": 0,
+    "replay_count": 3,
+    "class": "large",
+    "updated_at": "2026-12-24 16:43:52"
+  },
+  "POST [测试] /mp/record/opponentListWithVideos": {
+    "sizes": [
+      28627,
+      24116
+    ],
+    "size_max": 28627,
+    "samples": 2,
+    "trunc_count": 2,
+    "replay_count": 2,
+    "class": "unstable",
+    "updated_at": "2026-12-26 15:12:19"
+  },
+  "POST [测试] /video/videoClient/getVideoStatistics": {
+    "sizes": [
+      185,
+      185,
+      185,
+      185
+    ],
+    "size_max": 185,
+    "samples": 4,
+    "trunc_count": 0,
+    "replay_count": 1,
+    "class": "small",
+    "updated_at": "2026-12-26 15:12:18"
+  },
+  "POST [测试] /mp/clubNews/getUnreadNewsCount": {
+    "sizes": [
+      78,
+      78,
+      78,
+      78,
+      78,
+      78,
+      78,
+      78
+    ],
+    "size_max": 78,
+    "samples": 8,
+    "trunc_count": 0,
+    "replay_count": 3,
+    "class": "small",
+    "updated_at": "2026-12-26 15:12:49"
+  },
+  "POST [测试] /mp/user/myClubs": {
+    "sizes": [
+      521
+    ],
+    "size_max": 521,
+    "samples": 1,
+    "trunc_count": 0,
+    "replay_count": 0,
+    "class": "small",
+    "updated_at": "2026-12-24 16:42:13"
+  },
+  "GET [测试] /mp/userSettings/getUserSettings": {
+    "sizes": [
+      152
+    ],
+    "size_max": 152,
+    "samples": 1,
+    "trunc_count": 0,
+    "replay_count": 0,
+    "class": "small",
+    "updated_at": "2026-12-26 15:11:52"
   }
 }

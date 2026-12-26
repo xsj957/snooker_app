@@ -1,0 +1,62 @@
+--------- beginning of main
+12-26 15:27:56.120 D/Linux   (26820): [Posix_connect Debug]Process com.supervisions.snookermastercn:pushcore :443 
+12-26 15:32:55.036 W/df      (29230): type=1400 audit(0.0:493656): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:32:55.036 W/df      (29230): type=1400 audit(0.0:493657): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:32:55.036 W/df      (29230): type=1400 audit(0.0:493658): avc:  denied  { getattr } for  path="/mnt/vm" dev="tmpfs" ino=1 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:vm_data_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:32:55.869 W/JIGUANG-JCore(26820): [NetworkingClient-pushcore] [key-step] recv failed with error:JException(-997):recv empty data or tcp has close ,No Break!!
+12-26 15:32:56.083 I/System.out(26820): DatagramSocket p = java.net.DatagramPacket@bb0dfcf ipAddress = s.jpush.cn/116.205.165.66
+12-26 15:32:56.202 I/StatusCallback(26820): status: ZXZIcHN6QURPODI5cndwSHAyRkdaZz09
+12-26 15:33:07.760 W/df      (29269): type=1400 audit(0.0:493692): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:33:07.760 W/df      (29269): type=1400 audit(0.0:493693): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:33:07.760 W/df      (29269): type=1400 audit(0.0:493694): avc:  denied  { getattr } for  path="/mnt/vm" dev="tmpfs" ino=1 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:vm_data_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:33:29.059 W/JIGUANG-JPush(26820): [MessageHelper-pushcore] no message or extra send to user
+12-26 15:33:29.074 W/HWUI    (26820): Image decoding logging dropped!
+12-26 15:37:05.335 W/JIGUANG-JCore(26820): [ConnectionStateMonitor-pushcore] [onLost] network is disconnected, netId: 182
+12-26 15:37:05.675 W/JIGUANG-JCore(26820): [NetworkingClient-pushcore] [key-step] recv failed with error:JException(-997):Software caused connection abort ,No Break!!
+12-26 15:37:05.713 I/System.out(26820): DatagramSocket p = java.net.DatagramPacket@c1d0897 ipAddress = sis-ipv6.jpush.cn/1.94.136.98
+12-26 15:37:05.731 I/stercn:pushcore(26820): Background young concurrent copying GC freed 3055KB AllocSpace bytes, 59(2616KB) LOS objects, 59% free, 3834KB(2676KB_84KB)/9580KB, 2, itvl 565.543s, cpu 10.575ms, paused 29us,20us total 20.974ms
+12-26 15:37:09.472 I/StatusCallback(26820): status: ZXZIcHN6QURPODI5cndwSHAyRkdaZz09
+12-26 15:37:09.477 W/JIGUANG-JPush(26820): [ThirdPushManager-pushcore] send intent=Intent { act=intent.plugin.platform.REFRESSH_REGID pkg=com.supervisions.snookermastercn cmp=com.supervisions.snookermastercn/com.jiguang.jpush.JPushEventReceiver (has extras) }
+12-26 15:37:09.481 E/JIGUANG-JPush(26820): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again
+12-26 15:37:09.512 E/JIGUANG-JPush(26820): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494011): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494012): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494013): avc:  denied  { getattr } for  path="/mnt/vm" dev="tmpfs" ino=1 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:vm_data_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494014): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494015): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494016): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494017): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494018): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:12.704 W/df      (32408): type=1400 audit(0.0:494019): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494068): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494069): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494070): avc:  denied  { getattr } for  path="/mnt/vm" dev="tmpfs" ino=1 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:vm_data_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494071): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494072): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494073): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494074): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:42:38.720 W/df      (32627): type=1400 audit(0.0:494075): avc:  denied  { search } for  name="vendor" dev="tmpfs" ino=2 scontext=u:r:untrusted_app:s0:c202,c258,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.supervisions.snookermastercn
+12-26 15:43:19.312 W/JIGUANG-JPush(26820): [MessageHelper-pushcore] no message or extra send to user
+12-26 15:43:19.321 W/HWUI    (26820): Image decoding logging dropped!
+12-26 15:45:23.943 W/JIGUANG-JCore(26820): [NetworkingClient-pushcore] [key-step] recv failed with error:JException(-997):Software caused connection abort ,No Break!!
+12-26 15:45:24.766 I/System.out(26820): DatagramSocket p = java.net.DatagramPacket@bfc7b36 ipAddress = s.jpush.cn/116.205.165.66
+12-26 15:45:26.008 W/JIGUANG-JCore(26820): [ConnectionStateMonitor-pushcore] [onLost] network is disconnected, netId: 183
+12-26 15:45:26.020 D/SharedPreferencesImpl(26820): Time required to fsync /data/user/0/com.supervisions.snookermastercn/shared_prefs/cn.jiguang.sdk.address.xml: [<1: 3, <2: 2, <4: 0, <8: 1, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 0, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-26 15:45:26.579 I/StatusCallback(26820): status: ZXZIcHN6QURPODI5cndwSHAyRkdaZz09
+12-26 15:45:26.782 W/JIGUANG-JPush(26820): [ThirdPushManager-pushcore] send intent=Intent { act=intent.plugin.platform.REFRESSH_REGID pkg=com.supervisions.snookermastercn cmp=com.supervisions.snookermastercn/com.jiguang.jpush.JPushEventReceiver (has extras) }
+12-26 15:45:27.390 E/JIGUANG-JPush(26820): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again
+12-26 15:45:27.436 E/JIGUANG-JPush(26820): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again
+12-26 15:45:27.542 I/stercn:pushcore(26820): Background concurrent copying GC freed 3436KB AllocSpace bytes, 91(3620KB) LOS objects, 66% free, 3077KB(2172KB_96KB)/9221KB, 2, itvl 500.987s, cpu 46.680ms, paused 76us,22us total 843.925ms
+12-26 15:55:49.503 W/JIGUANG-JCore(26820): [NioSocketClient-pushcore] send data error:java.io.IOException: Software caused connection abort
+12-26 15:55:49.582 W/JIGUANG-JCore(26820): [NetworkingClient-pushcore] [key-step] recv failed with error:JException(-997):null ,No Break!!
+12-26 15:55:49.618 I/System.out(26820): DatagramSocket p = java.net.DatagramPacket@7bb4df6 ipAddress = s.jpush.cn/116.205.165.66
+12-26 15:55:49.687 I/StatusCallback(26820): status: ZXZIcHN6QURPODI5cndwSHAyRkdaZz09
+12-26 16:00:59.822 W/JIGUANG-JCore(26820): [NetworkingClient-pushcore] [key-step] recv failed with error:JException(-997):recv empty data or tcp has close ,No Break!!
+12-26 16:01:00.074 I/System.out(26820): DatagramSocket p = java.net.DatagramPacket@44ea092 ipAddress = s.jpush.cn/120.46.131.222
+12-26 16:01:00.203 I/StatusCallback(26820): status: ZXZIcHN6QURPODI5cndwSHAyRkdaZz09
+12-26 16:01:00.317 I/stercn:pushcore(26820): Background young concurrent copying GC freed 2615KB AllocSpace bytes, 64(2864KB) LOS objects, 61% free, 3558KB(2484KB_96KB)/9221KB, 2, itvl 933.592s, cpu 24.429ms, paused 817us,33us total 26.179ms
+12-26 16:06:10.331 W/JIGUANG-JCore(26820): [NetworkingClient-pushcore] [key-step] recv failed with error:JException(-997):recv empty data or tcp has close ,No Break!!
+12-26 16:06:10.553 I/System.out(26820): DatagramSocket p = java.net.DatagramPacket@15a19a2 ipAddress = easytomessage.com/120.46.16.242
+12-26 16:06:10.711 I/StatusCallback(26820): status: ZXZIcHN6QURPODI5cndwSHAyRkdaZz09
+12-26 16:07:49.164 I/stercn:pushcore(26820): CollectorTransition concurrent copying GC freed 1785KB AllocSpace bytes, 65(2424KB) LOS objects, 44% free, 2565KB(1720KB_96KB)/4613KB, 2, itvl 408.836s, cpu 21.125ms, paused 41us,22us total 36.679ms
+12-26 16:08:45.910 E/JIGUANG-JPush(26820): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again

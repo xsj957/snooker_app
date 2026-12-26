@@ -1,0 +1,693 @@
+12-26 15:13:09.129 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:13:09.129 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:13:09.132 I/flutter (12576): [DIO] *** Request ***
+12-26 15:13:09.132 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:13:09.132 I/flutter (12576): [DIO] method: POST
+12-26 15:13:09.132 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:13:09.132 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:13:09.132 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:13:09.132 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:13:09.132 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:13:09.132 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:13:09.132 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:13:09.132 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:13:09.168 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:13:09.169 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:13:09.172 I/flutter (12576): [DIO] *** Request ***
+12-26 15:13:09.172 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:13:09.172 I/flutter (12576): [DIO] method: POST
+12-26 15:13:09.172 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:13:09.172 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:13:09.172 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:13:09.172 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:13:09.172 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:13:09.172 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:13:09.172 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:13:09.172 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:13:09.209 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:13:09.209 I/TVC-Client(12576): [PROCESS][Thread-37] [TVCUpload]uploadCosVideo begin :  cosBucket 96d2cf51vodcq1317568097-10022853 cosVideoPath: /96d2cf51vodcq1317568097/8dda43c75001834833776338076/0KbAWcSosfIA.mp4  path /data/user/0/com.supervisions.snookermastercn/app_flutter/18039_20261226150444.mp4 - {qcloud_platform=Android}
+12-26 15:13:09.209 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:13:09.210 I/TVC-UGCReport(12576): [PROCESS][OkHttp https://vod2.qcloud.com/...] [TVCUpload]report: info = ReportInfo{reqType=10001, errCode=0, vodErrCode=0, cosErrCode='', errMsg='', reqTime=1798269189088, reqTimeCost=121, fileSize=90961359, fileType='mp4', fileName='18039_20261226150444.mp4', fileId='', appId=1317568097, reqServerIp='113.96.18.244', useHttpDNS=1, reportId='independence_android', reqKey='1798268684548;1798269189088', vodSessionKey='3FEmq9DWHl1xF819mM50XEdY1v6eK9UtmImGF8sltRt5RAYfBdbG+s4gh1t0WlIol3XQhDUyih/SulD3f70yxX/8l3AQVaEWIuA0/8d8/rmCLcXvKEyBM3DaH8VjSWi9q/JZR9FBc6WofxpjadzkhxhyRa40JrKAX6mtDA9EST6edG4+OKvtX8vGR48Ut7zNGcjdkpCcV9X9fHBIm+XmZGYuvu3axvHOa8IAzRAB+T0dun93WctQFAmdkzL1tEDei4dkBtMtINdCf6Ro0o2uzHm/vXgL2cNt5ILAV9+5TP/gN77tSkiB/w78iKDgAGQAp44yO54elMEcnp3QxZ7U2ejxXxX7FNXy+l7kmMH6d5gKpVaEKQ8jBirZSOVYgaJ4ZAASDRLc+6y85a6Hf5v50c77HjLmqxA1459locgqb/irfJslDUP9oNoqEhQ+XzesQPIW5jX4meEE2OY3h0TjYTiySALhunChMykO9Eykc9XBWn8e82/6hYQ2yF75Q1q4vraO1/8/40ih3KTAa5GZ6XTOdr+77rwOYqNMgIZNgii0YHrTFbUL7RbouQtm5MfzKguWa4bwbF2avlFUwcmkLA2Lf++qptaovaqXhwzdxsnwnJdiGzswdF+1clkZCxkK/ae6QhDXGPeL7898z3URX13ravV92pk0BTXYaEGqselGwRFM0nBNmO2KVLmI2or3x15nPkn+dEaQzwUQNDtQjbjlZ9lJOOYFkcczovG+l4JPfmfqReqsqJU5PWZakfpIG9wkgyYVWZQH/ExlO9mgOmVOc/LwGtQyOibpKxTVA59dURaxoQkAhJ1P1jzI7nteFuWhRfgtJn+VzMsFjjia35Sx7llv/FwxU8gjhc7csQUxEM+1dp3YNBRq3zIFserqPd8dRVC4FUSe8H3moSIl1en5ZS5UHcIUOlih2vCBEe8XJb1cLG9LlBQrHMJW+ee+qXrx0NCu47FQQbLmBh8ymr3fx80eXD//PVaUZ2ev8fyrU58zhbzemTs/C3WDMjsZJbWGXNx/sMSf/C/0T03JjWzjG6S1W88h1U669ahepZ2VIiHl84VDMwTR/15jMtkQPD2T1OEqtjDpfsCp3A0=', cosRegion='ap-chongqing', useCosAcc=0, retryCount=0, reporting=false, requestId='', tcpConnTimeCost=33, recvRespTimeCost=117, cosVideoPath=/96d2cf51vodcq1317568097/8dda43c75001834833776338076/0KbAWcSosfIA.mp4} - {qcloud_platform=Android}
+12-26 15:13:09.211 I/TVC-UGCReport(12576): [PROCESS][OkHttp https://vod2.qcloud.com/...] [TVCUpload]reportUGCEvent->request url:https://vodreport.qcloud.com/ugcupload_new body:{"version":"1.2.9.0","reqType":10001,"errCode":0,"vodErrCode":0,"cosErrCode":"","errMsg":"","reqTimeCost":121,"reqServerIp":"113.96.18.244","useHttpDNS":1,"platform":2000,"osType":"36","netType":1,"reqTime":1798269189088,"reportId":"independence_android","uuid":"01a2b12a93680ce205ddf5d3041c22babf5cbc02dbd7d1e3a8ce","reqKey":"1798268684548;1798269189088","appId":1317568097,"fileSize":90961359,"fileType":"mp4","fileName":"18039_20261226150444.mp4","vodSessionKey":"3FEmq9DWHl1xF819mM50XEdY1v6eK9UtmImGF8sltRt5RAYfBdbG+s4gh1t0WlIol3XQhDUyih\/SulD3f70yxX\/8l3AQVaEWIuA0\/8d8\/rmCLcXvKEyBM3DaH8VjSWi9q\/JZR9FBc6WofxpjadzkhxhyRa40JrKAX6mtDA9EST6edG4+OKvtX8vGR48Ut7zNGcjdkpCcV9X9fHBIm+XmZGYuvu3axvHOa8IAzRAB+T0dun93WctQFAmdkzL1tEDei4dkBtMtINdCf6Ro0o2uzHm\/vXgL2cNt5ILAV9+5TP\/gN77tSkiB\/w78iKDgAGQAp44yO54elMEcnp3QxZ7U2ejxXxX7FNXy+l7kmMH6d5gKpVaEKQ8jBirZSOVYgaJ4ZAASDRLc+6y85a6Hf5v50c77HjLmqxA1459locgqb\/irfJslDUP9oNoqEhQ+XzesQPIW5jX4meEE2OY3h0TjYTiySALhunChMykO9Eykc9XBWn8e82\/6hYQ2yF75Q1q4vraO1\/8\/40ih3KTAa5GZ6XTOdr+77rwOYqNMgIZNgii0YHrTFbUL7RbouQtm5MfzKguWa4bwbF2avlFUwcmkLA2Lf++qptaovaqXhwzdxsnwnJdiGzswdF+1clkZCxkK\/ae6QhDXGPeL7898z3URX13ravV92pk0BTXYaEGqselGwRFM0nBNmO2KVLmI2or3x15nPkn+dEaQzwUQNDtQjbjlZ9lJOOYFkcczovG+l4JPfmfqReqsqJU5PWZakfpIG9wkgyYVWZQH\/ExlO9mgOmVOc\/LwGtQyOibpKxTVA59dURaxoQkAhJ1P1jzI7nteFuWhRfgtJn+VzMsFjjia35Sx7llv\/FwxU8gjhc7csQUxEM+1dp3YNBRq3zIFserqPd8dRVC4FUSe8H3moSIl1en5ZS5UHcIUOlih2vCBEe8XJb1cLG9LlBQrHMJW+ee+qXrx0NCu47FQQbLmBh8ymr3fx80eXD\/\/PVaUZ2ev8fyrU58zhbzemTs\/C3WDMjsZJbWGXNx\/sMSf\/C\/0T03JjWzjG6S1W88h1U669ahepZ2VIiHl84VDMwTR\/15jMtkQPD2T1OEqtjDpfsCp3A0=","fileId":"","cosRegion":"ap-chongqing","useCosAcc":0,"tcpConnTimeCost":33,"recvRespTimeCost":117,"packageName":"com.supervisions.snookermastercn","appName":"斯诺克大师","requestId":"","cosVideoPath":"\/96d2cf51vodcq1317568097\/8dda43c75001834833776338076\/0KbAWcSosfIA.mp4"} - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] --> POST https://96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com/96d2cf51vodcq1317568097/8dda43c75001834833776338076/0KbAWcSosfIA.mp4?uploads http/1.1 - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] Content-Length: 0 - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] User-Agent: cos-android-sdk-5.9.46 - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] Host: 96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] Authorization: q-sign-algorithm=sha1&q-ak=***swzcKK0OoBtGOnYbjjPvFqqzA&q-sign-time=1798269189;1798276390&q-key-time=1798269189;1798276390&q-header-list=content-length;host&q-url-param-list=uploads&q-signature=90534321bec5bbb6adc00ba7e24c9bba7a055a17 - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] x-cos-security-token: *** - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] --> END POST - {qcloud_platform=Android}
+12-26 15:13:09.211 I/QCloudHttp(12576): [NETWORK][Thread-37] Request{method=POST, url=https://96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com/96d2cf51vodcq1317568097/8dda43c75001834833776338076/0KbAWcSosfIA.mp4?uploads, headers=[User-Agent:cos-android-sdk-5.9.46, Host:96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com, Content-Length:0, Authorization:██, x-cos-security-token:*** tags={class java.lang.Object (Kotlin reflection is not available)=HttpTask-CosXml-46}} start to execute, attempts is 0 - {qcloud_platform=Android}
+--
+12-26 15:16:29.016 E/VivoJsonResourceManager(12576): mmap ok
+12-26 15:16:29.016 D/VivoJsonResourceManager(12576): begin to read file product/camera/jsons/StaticProjectConfig.json!
+12-26 15:16:29.016 D/VivoJsonResourceManager(12576): Using Path:product/camera/jsons to parse Json Files!
+12-26 15:16:29.016 D/VivoJsonResourceManager(12576): GetJsonConfigInfoSize 17167
+12-26 15:16:29.016 I/DMABUFHEAPS(12576): Using DMA-BUF heap named: system
+12-26 15:16:29.016 D/VivoJsonResourceManager(12576): Allocate: alloc buffer_fd:299 success
+12-26 15:16:29.016 E/VivoJsonResourceManager(12576): mmap ok
+12-26 15:16:29.016 D/VivoJsonResourceManager(12576): begin to read file product/camera/jsons/StaticAppNameConfig.json!
+12-26 15:16:29.017 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.018 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.019 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.019 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.020 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.020 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.021 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.030 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mConstrainPackages
+12-26 15:16:29.030 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProjectSpecialPackages
+12-26 15:16:29.030 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+12-26 15:16:29.031 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mProtakePackages
+--
+12-26 15:16:29.759 E/BufferQueueProducer(12576): [ImageReader-1600x1200f22m7-12576-11](id:312000000027,api:4,p:1401,c:12576) queueBuffer: BufferQueue has been abandoned
+12-26 15:16:29.760 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:16:29.760 D/CXCP    (12576): Camera2CaptureSequenceProcessor-1#stopRepeating
+12-26 15:16:29.760 E/BufferQueueProducer(12576): [ImageReader-1600x1200f22m7-12576-11](id:312000000027,api:4,p:1401,c:12576) dequeueBuffer: BufferQueue has been abandoned
+12-26 15:16:29.761 D/CXCP    (12576): CXCP#stopRepeating-0 - 1.208 ms
+12-26 15:16:29.762 D/CXCP    (12576): Camera2CaptureSequenceProcessor-1#abortCaptures
+12-26 15:16:29.767 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:16:29.774 E/BufferQueueProducer(12576): [ImageReader-1600x1200f22m7-12576-11](id:312000000027,api:4,p:1401,c:12576) cancelBuffer: BufferQueue has been abandoned
+12-26 15:16:29.774 E/BufferQueueProducer(12576): [ImageReader-1600x1200f22m7-12576-11](id:312000000027,api:4,p:1401,c:12576) cancelBuffer: BufferQueue has been abandoned
+12-26 15:16:29.777 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:16:29.789 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:16:29.790 E/BufferQueueProducer(12576): [ImageReader-1600x1200f22m7-12576-11](id:312000000027,api:4,p:1401,c:12576) queueBuffer: BufferQueue has been abandoned
+12-26 15:16:29.800 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:16:29.811 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:16:29.812 D/CXCP    (12576): CXCP#abortCaptures-0 - 50.693 ms
+12-26 15:16:29.813 D/CXCP    (12576): Closing capture session for CaptureSessionState-1
+12-26 15:16:29.813 D/CXCP    (12576): CaptureSessionState-1 Ready
+12-26 15:16:29.814 D/VivoJavaJsonManager(12576): failed to find appName:com.supervisions.snookermastercn from config key:mOEMPackages
+12-26 15:16:29.814 D/CXCP    (12576): CaptureSessionState-1 Closed
+12-26 15:16:29.814 D/CXCP    (12576): CaptureSessionState-1 session finalizing
+12-26 15:16:29.814 D/CXCP    (12576): Finalizing CaptureSessionState-1
+12-26 15:16:29.814 D/CXCP    (12576): GraphProcessor(cameraGraph: CameraGraph-1) onGraphStopped
+12-26 15:16:29.814 D/ImageReader_JNI(12576): ImageReader_close: ctx[0xb4000077cca64a00], 1920x1440, HalFormat[35]
+12-26 15:16:29.814 D/BufferQueueConsumer(12576): [ImageReader-1920x1440f23m4-12576-10](id:312000000026,api:0,p:-1,c:12576) disconnect
+--
+12-26 15:17:04.206 E/VivoPush.Client.Utility(12576): (12576)client is null
+12-26 15:17:04.209 I/VivoPush.Client.PushClientManager(12576): (12576)client--sendCommand, command = DefaultCommand
+12-26 15:17:04.209 I/VivoPush.Client.PushClientManager(12576): (12576)startWork
+12-26 15:17:04.210 I/VivoPush.Client.PushClientManager(12576): (12576)client--sendCommand, command = AppCommand:2006
+12-26 15:17:04.212 E/JIGUANG-JPush(14112): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again
+12-26 15:17:04.212 I/VivoPush.Client.PushPackageUtils(12576): (12576)get system push info :PushPackageInfo{mPackageName=com.vivo.pushservice, mPushVersion=7200, mPackageVersion=5590000, mInBlackList=false, mPushEnable=true}
+12-26 15:17:04.212 I/VivoPush.Client.AidlManager(12576): (12576)Enter connect, Connection Status: 1
+12-26 15:17:04.217 I/VivoPush.Client.PushPackageUtils(12576): (12576)get system push info :PushPackageInfo{mPackageName=com.vivo.pushservice, mPushVersion=7200, mPackageVersion=5590000, mInBlackList=false, mPushEnable=true}
+12-26 15:17:04.219 I/VivoPush.Client.AidlManager(12576): (12576)Enter connect, Connection Status: 4
+12-26 15:17:04.239 I/VivoPush.Client.Device(12576): (12576)Build.MANUFACTURER is vivo
+12-26 15:17:04.240 I/VivoPush.Client.Device(12576): (12576)Build.MANUFACTURER is vivo
+12-26 15:17:04.240 I/VivoPush.Client.CommandWorker(12576): (12576)received msg : 
+12-26 15:17:04.240 I/VivoPush.Client.CommandWorker(12576): (12576) handleMessage type: 10
+12-26 15:17:04.241 I/VivoPush.Client.InitNode(12576): (12576)PushMessageReceiver com.supervisions.snookermastercn ; requestId = 1
+12-26 15:17:04.241 I/VivoPush.Client.OnBindTask(12576): (12576)doTask,订阅APP结果 = 0 clientToken= v3-CR66gn7G8PRpvnS4_EeV9ma-B6nJ2RGWLn4bCT6MxMg3Jm5L6NhPWh2oqAJJ99FjmOwyKhSRXI9N-bE
+12-26 15:17:04.246 E/JIGUANG-JPush(14112): [PluginPlatformRidUpdate-pushcore] [key-step]rom is 5 regId had report success,not need report again
+12-26 15:17:06.669 I/flutter (12576): [DIO] *** Request ***
+12-26 15:17:06.670 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mobile/getUserBoxStatus?lang=zh_CN
+12-26 15:17:06.670 I/flutter (12576): [DIO] method: POST
+12-26 15:17:06.670 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:17:06.670 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:17:06.670 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:17:06.670 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:17:06.670 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:17:06.670 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:17:06.670 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:17:06.670 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+12-26 15:17:06.670 I/flutter (12576): [DIO] extra: {}
+--
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): Couldn't encode request, returning with 400
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): java.net.SocketTimeoutException: failed to connect to firebaselogging.googleapis.com/172.217.113.4 (port 443) from /192.168.31.117 (port 38438) after 30000ms
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at libcore.io.IoBridge.connectErrno(IoBridge.java:235)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:433)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:233)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:215)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.net.Socket.connect(Socket.java:655)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:182)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:145)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:131)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream(HttpURLConnectionImpl.java:262)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream(DelegatingHttpsURLConnection.java:219)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream(HttpsURLConnectionImpl.java:30)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at X0.A.d(SourceFile:105)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at n4.i.a(SourceFile:864)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at n4.e.run(SourceFile:51)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at R.h.run(SourceFile:8)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-26 15:17:22.131 E/TRuntime.CctTransportBackend(12576): 	at java.lang.Thread.run(Thread.java:1149)
+12-26 15:17:24.996 I/flutter (12576): [DIO] *** Request ***
+12-26 15:17:24.997 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mobile/getUserBoxStatus?lang=zh_CN
+12-26 15:17:24.997 I/flutter (12576): [DIO] method: POST
+12-26 15:17:24.997 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:17:24.997 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:17:24.997 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:17:24.997 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:17:24.997 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:17:24.997 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:17:24.997 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:17:24.997 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+12-26 15:17:24.997 I/flutter (12576): [DIO] extra: {}
+--
+12-26 15:19:35.643 E/MediaCodec(12576): Media Quality Service not found.
+12-26 15:19:35.645 D/UtilsExt(12576): getpackName client name com.supervisions.snookermastercn(12576)
+12-26 15:19:35.646 D/MediaCodec(12576): [0xb4000077fd3455b0] [c2.mtk.avc.decoder] connectToSurface: surface 0xb40000790cb2baf0, mSurface 0x0
+12-26 15:19:35.646 D/SurfaceUtils(12576): connecting to surface 0xb40000790cb2bb00, reason connectToSurface
+12-26 15:19:35.646 I/MediaCodec(12576): [c2.mtk.avc.decoder] setting surface generation to 12877846
+12-26 15:19:35.646 D/SurfaceUtils(12576): disconnecting from surface 0xb40000790cb2bb00, reason connectToSurface(reconnect)
+12-26 15:19:35.646 D/SurfaceUtils(12576): connecting to surface 0xb40000790cb2baf0, reason connectToSurface(reconnect-with-listener)
+12-26 15:19:35.646 D/MediaCodec(12576): [0xb4000077fd3455b0] setState: 3
+12-26 15:19:35.646 D/MediaCodec(12576): [c2.mtk.avc.decoder] config set c2 sleep timeout 1500 kC2SleepTimeoutMs=1500
+12-26 15:19:35.646 D/CCodec  (12576): [c2.mtk.avc.decoder] buffers are bound to CCodec for this session
+12-26 15:19:35.647 D/CCodecConfig(12576): no c2 equivalents for log-session-id
+12-26 15:19:35.647 D/CCodecConfig(12576): no c2 equivalents for importance
+12-26 15:19:35.647 D/CCodecConfig(12576): no c2 equivalents for csd-1
+--
+12-26 15:19:35.648 E/snookermastercn(12576): Failed to query component interface for required system resources: 6
+12-26 15:19:35.648 D/MediaCodec(12576): [0xb4000077fd3455b0] setState: 4
+12-26 15:19:35.648 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:19:35.648 D/MediaCodec(12576): [0xb4000077fd3455b0] setState: 5
+12-26 15:19:35.654 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#736] Created input block pool with allocatorID 16 => poolID 37 - OK (0)
+12-26 15:19:35.654 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#736] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-26 15:19:35.654 D/GraphicsTracker(12576): [DMSRv1] create GraphicsTracker[0xb40000785cb56a30]
+12-26 15:19:35.654 D/Codec2Client(12576): GraphicBufferAllocator created
+12-26 15:19:35.654 I/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#736] Created output block pool with allocatorID 18 => poolID 2819 - OK
+12-26 15:19:35.654 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#736] Configured output block pool ids 2819 => OK
+12-26 15:19:35.654 D/CCodecBufferChannel(12576): [0xb40000790caf7610] [c2.mtk.avc.decoder#736] start: output->outputDelay 12, output->numSlots 16
+12-26 15:19:35.654 D/GraphicsTracker(12576): new surface in configuration: maxDequeueRequested(0), maxDequeueCommitted(3)
+12-26 15:19:35.654 D/GraphicsTracker(12576): new surface configured with id:54013508714537 gen:12877846 maxDequeue:3
+--
+12-26 15:19:35.910 E/MediaCodec(12576): Media Quality Service not found.
+12-26 15:19:35.912 D/UtilsExt(12576): getpackName client name com.supervisions.snookermastercn(12576)
+12-26 15:19:35.912 D/MediaCodec(12576): [0xb4000077fd34fc90] [c2.mtk.avc.decoder] connectToSurface: surface 0xb40000790cbafa70, mSurface 0x0
+12-26 15:19:35.912 D/SurfaceUtils(12576): connecting to surface 0xb40000790cbafa80, reason connectToSurface
+12-26 15:19:35.912 I/MediaCodec(12576): [c2.mtk.avc.decoder] setting surface generation to 12877847
+12-26 15:19:35.912 D/SurfaceUtils(12576): disconnecting from surface 0xb40000790cbafa80, reason connectToSurface(reconnect)
+12-26 15:19:35.912 D/SurfaceUtils(12576): connecting to surface 0xb40000790cbafa70, reason connectToSurface(reconnect-with-listener)
+12-26 15:19:35.912 D/MediaCodec(12576): [0xb4000077fd34fc90] setState: 3
+12-26 15:19:35.912 D/MediaCodec(12576): [c2.mtk.avc.decoder] config set c2 sleep timeout 1500 kC2SleepTimeoutMs=1500
+12-26 15:19:35.913 D/CCodec  (12576): [c2.mtk.avc.decoder] buffers are bound to CCodec for this session
+12-26 15:19:35.913 D/CCodecConfig(12576): no c2 equivalents for log-session-id
+12-26 15:19:35.913 D/CCodecConfig(12576): no c2 equivalents for importance
+12-26 15:19:35.913 D/CCodecConfig(12576): no c2 equivalents for csd-1
+--
+12-26 15:19:35.913 E/snookermastercn(12576): Failed to query component interface for required system resources: 6
+12-26 15:19:35.913 D/MediaCodec(12576): [0xb4000077fd34fc90] setState: 4
+12-26 15:19:35.914 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:19:35.914 D/MediaCodec(12576): [0xb4000077fd34fc90] setState: 5
+12-26 15:19:35.916 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#107] Created input block pool with allocatorID 16 => poolID 38 - OK (0)
+12-26 15:19:35.916 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#107] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-26 15:19:35.916 D/GraphicsTracker(12576): [DMSRv1] create GraphicsTracker[0xb40000785cb4a430]
+12-26 15:19:35.916 D/Codec2Client(12576): GraphicBufferAllocator created
+12-26 15:19:35.916 I/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#107] Created output block pool with allocatorID 18 => poolID 2820 - OK
+12-26 15:19:35.916 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:35.916 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#107] Configured output block pool ids 2820 => OK
+12-26 15:19:35.916 D/CCodecBufferChannel(12576): [0xb40000790cb85010] [c2.mtk.avc.decoder#107] start: output->outputDelay 12, output->numSlots 16
+12-26 15:19:35.916 D/GraphicsTracker(12576): new surface in configuration: maxDequeueRequested(0), maxDequeueCommitted(3)
+--
+12-26 15:19:35.980 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:19:35.980 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726028 was not successful 1
+12-26 15:19:35.980 E/Surface (12576): freeAllBuffers: 1 buffers were freed while being dequeued!
+12-26 15:19:35.981 D/BufferQueueConsumer(12576): [unnamed-12576-33](id:31200000002c,api:0,p:-1,c:12576) disconnect
+12-26 15:19:35.984 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:35.997 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.009 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.020 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.030 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.041 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.052 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.064 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.075 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.078 I/ExoPlayerImpl(12576): Release 93bf713 [AndroidXMedia3/1.9.2] [PD2405, V2405A, vivo, 36] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+12-26 15:19:36.079 D/MediaCodec(12576): [0xb4000077fd3455b0] setState: 7
+--
+12-26 15:19:36.122 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:19:36.122 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726031 was not successful 1
+12-26 15:19:36.123 E/Surface (12576): freeAllBuffers: 1 buffers were freed while being dequeued!
+12-26 15:19:36.123 D/BufferQueueConsumer(12576): [unnamed-12576-34](id:31200000002e,api:0,p:-1,c:12576) disconnect
+12-26 15:19:36.130 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.139 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.150 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.162 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.173 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.185 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.197 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.206 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.218 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.229 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:36.242 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+--
+12-26 15:19:40.195 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:19:40.195 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:19:40.197 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:19:40.198 I/flutter (12576): [DIO] *** Request ***
+12-26 15:19:40.198 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:19:40.198 I/flutter (12576): [DIO] method: POST
+12-26 15:19:40.198 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:19:40.198 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:19:40.198 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:19:40.198 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:19:40.198 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:19:40.198 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:19:40.198 I/flutter (12576): [DIO] transformTimeout: null
+--
+12-26 15:19:40.236 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:19:40.236 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:19:40.239 I/flutter (12576): [DIO] *** Request ***
+12-26 15:19:40.240 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:19:40.240 I/flutter (12576): [DIO] method: POST
+12-26 15:19:40.240 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:19:40.240 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:19:40.240 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:19:40.240 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:19:40.240 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:19:40.240 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:19:40.240 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:19:40.240 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:19:40.274 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:19:40.274 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:19:40.275 I/TVC-OptCenter(12576): [PROCESS][OkHttp https://vod2.qcloud.com/...] [TVCUpload]query domain96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com,result:[183.66.100.51, 183.66.100.45] - {qcloud_platform=Android}
+12-26 15:19:40.275 I/TVC-Client(12576): [PROCESS][OkHttp https://vod2.qcloud.com/...] [TVCUpload]add cos domain 96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com ,ip:[183.66.100.51, 183.66.100.45] - {qcloud_platform=Android}
+12-26 15:19:40.275 I/TVC-Client(12576): [PROCESS][Thread-47] [TVCUpload]uploadCosVideo begin :  cosBucket 96d2cf51vodcq1317568097-10022853 cosVideoPath: /96d2cf51vodcq1317568097/47b92f015001834833775614443/5JJdbyHjEG4A.mp4  path /data/user/0/com.supervisions.snookermastercn/app_flutter/18039_20261226150444.mp4 - {qcloud_platform=Android}
+12-26 15:19:40.276 I/TVC-UGCReport(12576): [PROCESS][OkHttp https://vod2.qcloud.com/...] [TVCUpload]report: info = ReportInfo{reqType=10001, errCode=0, vodErrCode=0, cosErrCode='', errMsg='', reqTime=1798269580154, reqTimeCost=121, fileSize=90961359, fileType='mp4', fileName='18039_20261226150444.mp4', fileId='', appId=1317568097, reqServerIp='113.96.18.244', useHttpDNS=1, reportId='independence_android', reqKey='1798268684548;1798269580154', vodSessionKey='3FEmq9DWHl1xF819mM50XEdY1v6eK9UtmImGF8sltRt5RAYfBdbG+s4gh1t0WlIol3XQhDUyih/SulD3f70yxX/8l3AQVaEWIuA0/8d8/rmCLcXvKEyBM3DaH8VjSWi9q/JZR9FBc6WofxpjadzkhxhyRa40JrKAX6mtDA9EST6edG4+OKvtX8vGR48Ut7zNGcjdkpCQBNOleiUbneXmZGYuvu3axvHOa8EFzxwF+jgdun93WctQFAmdkzL1tEDei4dkA9IFBeJYZKFe8/CuzHm/vXgL2cNt5ILAV9+5TP/gN77tSkiB/w78iKDgAGQAp44yO54elMEcnp3QxZ7U2ejxXxX7FNXy+l7kmMH6d5gKpVaEKQ8jBirZSOVYgaJ4ZAASDRLc+6y/4KyLe5j80c77HjLmqxA1459locgqb/irfJslDUP9oNoqEhQ+XzesQPIW5jX4meEE2OY3h0TjYTiySALhunChMykO9Eykc9XBWn8e82/6hYQ2yF75Q1q4vraO1/8/40ih3KTAa5GZ6XTOdr+77rwOYqNMgIZNgii0YHrTFbUL7RbouQtm5MfzKguWa4bwbF2avlFUwcmkLA2Lf++qptaovaqXhwzdxsnwnJdiGzswdF+1clkZCxkK/ae6QhDXGPeL7898z3URX13ravV92pk0BTXYaEGqselGwRFM0nBNmO2KVLmI2or3x15nPkn+dEaQw1YWbD0F3r7lZ9lJOOYFkcczovG9koBDemTvReqsqJU5PWZakfpIG9wkgyYVWZQH/ExlO9mgOmVOc/P1Gdc+OirpKxTVA59dURaxoQkAhJ1P1jzI7nteFuWhRfgtJn+VzMsFjjia35Sx7llv/FwxU8gjhc7csQUxEM+1dp3YNBRq3zIFserqPd8dRVC4FUSe8H3moSIl1en5ZS9RHsEYOlSh2vCBEe8XJb1cLG9LlBQrHMJW+ee+qXrx0NCu47FQQbLmBh8ymr3fx80eXD//PVaUZ2ev8fyrU58zhbzemTs/C3WDMjsZJbWGXNx/sMSf/C/0T03JjWzjG6S1W88h1U669ahepZ2VIiHl84VDMwTR+19iMpKFbMdf13075rhcshZHwcg=', cosRegion='ap-chongqing', useCosAcc=0, retryCount=0, reporting=false, requestId='', tcpConnTimeCost=30, recvRespTimeCost=116, cosVideoPath=/96d2cf51vodcq1317568097/47b92f015001834833775614443/5JJdbyHjEG4A.mp4} - {qcloud_platform=Android}
+12-26 15:19:40.277 I/QCloudHttp(12576): [NETWORK][Thread-47] --> POST https://96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com/96d2cf51vodcq1317568097/47b92f015001834833775614443/5JJdbyHjEG4A.mp4?uploads http/1.1 - {qcloud_platform=Android}
+12-26 15:19:40.277 I/TVC-UGCReport(12576): [PROCESS][OkHttp https://vod2.qcloud.com/...] [TVCUpload]reportUGCEvent->request url:https://vodreport.qcloud.com/ugcupload_new body:{"version":"1.2.9.0","reqType":10001,"errCode":0,"vodErrCode":0,"cosErrCode":"","errMsg":"","reqTimeCost":121,"reqServerIp":"113.96.18.244","useHttpDNS":1,"platform":2000,"osType":"36","netType":1,"reqTime":1798269580154,"reportId":"independence_android","uuid":"01a2b12a93680ce205ddf5d3041c22babf5cbc02dbd7d1e3a8ce","reqKey":"1798268684548;1798269580154","appId":1317568097,"fileSize":90961359,"fileType":"mp4","fileName":"18039_20261226150444.mp4","vodSessionKey":"3FEmq9DWHl1xF819mM50XEdY1v6eK9UtmImGF8sltRt5RAYfBdbG+s4gh1t0WlIol3XQhDUyih\/SulD3f70yxX\/8l3AQVaEWIuA0\/8d8\/rmCLcXvKEyBM3DaH8VjSWi9q\/JZR9FBc6WofxpjadzkhxhyRa40JrKAX6mtDA9EST6edG4+OKvtX8vGR48Ut7zNGcjdkpCQBNOleiUbneXmZGYuvu3axvHOa8EFzxwF+jgdun93WctQFAmdkzL1tEDei4dkA9IFBeJYZKFe8\/CuzHm\/vXgL2cNt5ILAV9+5TP\/gN77tSkiB\/w78iKDgAGQAp44yO54elMEcnp3QxZ7U2ejxXxX7FNXy+l7kmMH6d5gKpVaEKQ8jBirZSOVYgaJ4ZAASDRLc+6y\/4KyLe5j80c77HjLmqxA1459locgqb\/irfJslDUP9oNoqEhQ+XzesQPIW5jX4meEE2OY3h0TjYTiySALhunChMykO9Eykc9XBWn8e82\/6hYQ2yF75Q1q4vraO1\/8\/40ih3KTAa5GZ6XTOdr+77rwOYqNMgIZNgii0YHrTFbUL7RbouQtm5MfzKguWa4bwbF2avlFUwcmkLA2Lf++qptaovaqXhwzdxsnwnJdiGzswdF+1clkZCxkK\/ae6QhDXGPeL7898z3URX13ravV92pk0BTXYaEGqselGwRFM0nBNmO2KVLmI2or3x15nPkn+dEaQw1YWbD0F3r7lZ9lJOOYFkcczovG9koBDemTvReqsqJU5PWZakfpIG9wkgyYVWZQH\/ExlO9mgOmVOc\/P1Gdc+OirpKxTVA59dURaxoQkAhJ1P1jzI7nteFuWhRfgtJn+VzMsFjjia35Sx7llv\/FwxU8gjhc7csQUxEM+1dp3YNBRq3zIFserqPd8dRVC4FUSe8H3moSIl1en5ZS9RHsEYOlSh2vCBEe8XJb1cLG9LlBQrHMJW+ee+qXrx0NCu47FQQbLmBh8ymr3fx80eXD\/\/PVaUZ2ev8fyrU58zhbzemTs\/C3WDMjsZJbWGXNx\/sMSf\/C\/0T03JjWzjG6S1W88h1U669ahepZ2VIiHl84VDMwTR+19iMpKFbMdf13075rhcshZHwcg=","fileId":"","cosRegion":"ap-chongqing","useCosAcc":0,"tcpConnTimeCost":30,"recvRespTimeCost":116,"packageName":"com.supervisions.snookermastercn","appName":"斯诺克大师","requestId":"","cosVideoPath":"\/96d2cf51vodcq1317568097\/47b92f015001834833775614443\/5JJdbyHjEG4A.mp4"} - {qcloud_platform=Android}
+12-26 15:19:40.277 I/QCloudHttp(12576): [NETWORK][Thread-47] Content-Length: 0 - {qcloud_platform=Android}
+12-26 15:19:40.277 I/QCloudHttp(12576): [NETWORK][Thread-47] User-Agent: cos-android-sdk-5.9.46 - {qcloud_platform=Android}
+12-26 15:19:40.277 I/QCloudHttp(12576): [NETWORK][Thread-47] Host: 96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com - {qcloud_platform=Android}
+12-26 15:19:40.277 I/QCloudHttp(12576): [NETWORK][Thread-47] Authorization: q-sign-algorithm=sha1&q-ak=***&q-sign-time=1798269580;1798276781&q-key-time=1798269580;1798276781&q-header-list=content-length;host&q-url-param-list=uploads&q-signature=f14687fe2d06256d05e4e871f1bd452496324639 - {qcloud_platform=Android}
+12-26 15:19:40.278 I/QCloudHttp(12576): [NETWORK][Thread-47] x-cos-security-token: *** - {qcloud_platform=Android}
+--
+12-26 15:20:01.078 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:20:01.079 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:20:01.082 I/flutter (12576): [DIO] *** Request ***
+12-26 15:20:01.082 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:20:01.082 I/flutter (12576): [DIO] method: POST
+12-26 15:20:01.082 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:20:01.082 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:20:01.082 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:20:01.082 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:20:01.082 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:20:01.082 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:20:01.082 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:20:01.082 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:20:01.122 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:20:01.122 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:20:01.122 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:20:01.125 I/flutter (12576): [DIO] *** Request ***
+12-26 15:20:01.125 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:20:01.125 I/flutter (12576): [DIO] method: POST
+12-26 15:20:01.125 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:20:01.125 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:20:01.125 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:20:01.125 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:20:01.125 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:20:01.125 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:20:01.125 I/flutter (12576): [DIO] transformTimeout: null
+--
+12-26 15:20:01.163 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:20:01.164 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:20:01.179 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:20:01.516 I/QCloudHttp(12576): [NETWORK][Thread-51] serverDate is Sat, 26 Dec 2026 07:20:02 GMT - {qcloud_platform=Android}
+12-26 15:20:01.517 I/QCloudHttp(12576): [NETWORK][Thread-51] <-- 200 OK https://96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com/96d2cf51vodcq1317568097/a710527d5001834833773359201/SqaNbxCfg0QA.mp4?uploads (409ms) - {qcloud_platform=Android}
+12-26 15:20:01.517 I/QCloudHttp(12576): [NETWORK][Thread-51] Content-Type: application/xml - {qcloud_platform=Android}
+12-26 15:20:01.518 I/QCloudHttp(12576): [NETWORK][Thread-51] Content-Length: 295 - {qcloud_platform=Android}
+12-26 15:20:01.518 I/QCloudHttp(12576): [NETWORK][Thread-51] Connection: keep-alive - {qcloud_platform=Android}
+12-26 15:20:01.519 I/QCloudHttp(12576): [NETWORK][Thread-51] Date: Sat, 26 Dec 2026 07:20:02 GMT - {qcloud_platform=Android}
+12-26 15:20:01.519 I/QCloudHttp(12576): [NETWORK][Thread-51] Server: tencent-cos - {qcloud_platform=Android}
+12-26 15:20:01.519 I/QCloudHttp(12576): [NETWORK][Thread-51] x-cos-request-id: NmIyZjZhYTJfNmRfNGFiNGUyMDlfNmE1Y185NDg3MmU= - {qcloud_platform=Android}
+12-26 15:20:01.519 I/QCloudHttp(12576): [NETWORK][Thread-51] <-- END HTTP - {qcloud_platform=Android}
+12-26 15:20:01.521 I/TXHttpTaskMetrics(12576): [PROCESS][Thread-51] [TVCUpload]onDataReady: tcpConnectionTimeCost = 0.0 recvRspTimeCost = 0.0 - {qcloud_platform=Android}
+--
+12-26 15:21:26.353 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:21:26.353 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:21:26.356 I/flutter (12576): [DIO] *** Request ***
+12-26 15:21:26.356 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:21:26.356 I/flutter (12576): [DIO] method: POST
+12-26 15:21:26.356 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:21:26.356 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:21:26.356 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:21:26.356 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:21:26.356 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:21:26.356 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:21:26.356 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:21:26.356 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:21:26.396 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:21:26.396 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:21:26.398 I/flutter (12576): [DIO] *** Request ***
+12-26 15:21:26.398 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:21:26.398 I/flutter (12576): [DIO] method: POST
+12-26 15:21:26.398 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:21:26.398 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:21:26.399 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:21:26.399 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:21:26.399 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:21:26.399 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:21:26.399 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:21:26.399 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:21:26.441 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:21:26.441 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:21:26.447 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:21:26.569 I/QCloudHttp(12576): [NETWORK][Thread-56] serverDate is Sat, 26 Dec 2026 07:21:27 GMT - {qcloud_platform=Android}
+12-26 15:21:26.569 I/QCloudHttp(12576): [NETWORK][Thread-56] <-- 200 OK https://96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com/96d2cf51vodcq1317568097/df56e2ff5001834833777511623/7RTGQ78awRUA.mp4?uploads (178ms) - {qcloud_platform=Android}
+12-26 15:21:26.569 I/QCloudHttp(12576): [NETWORK][Thread-56] Content-Type: application/xml - {qcloud_platform=Android}
+12-26 15:21:26.570 I/QCloudHttp(12576): [NETWORK][Thread-56] Content-Length: 295 - {qcloud_platform=Android}
+12-26 15:21:26.570 I/QCloudHttp(12576): [NETWORK][Thread-56] Connection: keep-alive - {qcloud_platform=Android}
+12-26 15:21:26.570 I/QCloudHttp(12576): [NETWORK][Thread-56] Date: Sat, 26 Dec 2026 07:21:27 GMT - {qcloud_platform=Android}
+12-26 15:21:26.570 I/QCloudHttp(12576): [NETWORK][Thread-56] Server: tencent-cos - {qcloud_platform=Android}
+12-26 15:21:26.570 I/QCloudHttp(12576): [NETWORK][Thread-56] x-cos-request-id: NmIyZjZhZjdfNmRfZjRkN2MwYl8xMTg5Ml85MjQ3MGY= - {qcloud_platform=Android}
+12-26 15:21:26.570 I/QCloudHttp(12576): [NETWORK][Thread-56] <-- END HTTP - {qcloud_platform=Android}
+12-26 15:21:26.571 I/TXHttpTaskMetrics(12576): [PROCESS][Thread-56] [TVCUpload]onDataReady: tcpConnectionTimeCost = 0.0 recvRspTimeCost = 0.0 - {qcloud_platform=Android}
+--
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): Couldn't encode request, returning with 400
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): java.net.SocketTimeoutException: failed to connect to firebaselogging.googleapis.com/172.217.112.4 (port 443) from /192.168.31.117 (port 55128) after 30000ms
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at libcore.io.IoBridge.connectErrno(IoBridge.java:235)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:433)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:233)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:215)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.net.Socket.connect(Socket.java:655)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:182)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:145)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:131)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream(HttpURLConnectionImpl.java:262)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream(DelegatingHttpsURLConnection.java:219)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream(HttpsURLConnectionImpl.java:30)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at X0.A.d(SourceFile:105)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at n4.i.a(SourceFile:864)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at n4.e.run(SourceFile:51)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at R.h.run(SourceFile:8)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-26 15:21:56.692 E/TRuntime.CctTransportBackend(12576): 	at java.lang.Thread.run(Thread.java:1149)
+12-26 15:22:16.129 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.139 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.149 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.160 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.171 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.182 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.193 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.203 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.215 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.225 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.237 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:16.248 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+--
+12-26 15:22:17.060 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:22:17.060 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:22:17.063 I/flutter (12576): [DIO] *** Request ***
+12-26 15:22:17.063 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:22:17.063 I/flutter (12576): [DIO] method: POST
+12-26 15:22:17.063 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:22:17.063 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:22:17.063 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:22:17.063 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:22:17.063 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:22:17.063 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:22:17.063 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:22:17.063 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:22:17.103 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:22:17.103 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:22:17.106 I/flutter (12576): [DIO] *** Request ***
+12-26 15:22:17.106 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/vod/getSignature?lang=zh_CN
+12-26 15:22:17.106 I/flutter (12576): [DIO] method: POST
+12-26 15:22:17.106 I/flutter (12576): [DIO] responseType: ResponseType.json
+12-26 15:22:17.106 I/flutter (12576): [DIO] followRedirects: true
+12-26 15:22:17.106 I/flutter (12576): [DIO] persistentConnection: true
+12-26 15:22:17.106 I/flutter (12576): [DIO] connectTimeout: 0:00:10.000000
+12-26 15:22:17.106 I/flutter (12576): [DIO] sendTimeout: 0:00:10.000000
+12-26 15:22:17.106 I/flutter (12576): [DIO] receiveTimeout: 0:00:10.000000
+12-26 15:22:17.106 I/flutter (12576): [DIO] transformTimeout: null
+12-26 15:22:17.106 I/flutter (12576): [DIO] receiveDataWhenStatusError: true
+--
+12-26 15:22:17.145 E/TXVideoPublish(12576): [PROCESS][main] [TVCUpload]there is existing publish task - {qcloud_platform=Android}
+12-26 15:22:17.145 I/flutter (12576): [VideoUpload] videoId=18039 分享任务失败 type 'Null' is not a subtype of type 'FutureOr<int>'
+12-26 15:22:17.161 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:22:17.274 I/QCloudHttp(12576): [NETWORK][Thread-60] serverDate is Sat, 26 Dec 2026 07:22:18 GMT - {qcloud_platform=Android}
+12-26 15:22:17.275 I/QCloudHttp(12576): [NETWORK][Thread-60] <-- 200 OK https://96d2cf51vodcq1317568097-10022853.cos.ap-chongqing.myqcloud.com/96d2cf51vodcq1317568097/a6c30f005001834833773310595/7BkkuIQwafIA.mp4?uploads (196ms) - {qcloud_platform=Android}
+12-26 15:22:17.276 I/QCloudHttp(12576): [NETWORK][Thread-60] Content-Type: application/xml - {qcloud_platform=Android}
+12-26 15:22:17.276 I/QCloudHttp(12576): [NETWORK][Thread-60] Content-Length: 295 - {qcloud_platform=Android}
+12-26 15:22:17.276 I/QCloudHttp(12576): [NETWORK][Thread-60] Connection: keep-alive - {qcloud_platform=Android}
+12-26 15:22:17.277 I/QCloudHttp(12576): [NETWORK][Thread-60] Date: Sat, 26 Dec 2026 07:22:18 GMT - {qcloud_platform=Android}
+12-26 15:22:17.277 I/QCloudHttp(12576): [NETWORK][Thread-60] Server: tencent-cos - {qcloud_platform=Android}
+12-26 15:22:17.277 I/QCloudHttp(12576): [NETWORK][Thread-60] x-cos-request-id: NmIyZjZiMmFfNmRfNDYxMzNmMGJfMTBmMWJfYjRlY2Ix - {qcloud_platform=Android}
+12-26 15:22:17.278 I/QCloudHttp(12576): [NETWORK][Thread-60] <-- END HTTP - {qcloud_platform=Android}
+12-26 15:22:17.279 I/TXHttpTaskMetrics(12576): [PROCESS][Thread-60] [TVCUpload]onDataReady: tcpConnectionTimeCost = 0.0 recvRspTimeCost = 0.0 - {qcloud_platform=Android}
+--
+12-26 15:26:07.622 E/Surface (12576): freeAllBuffers: 1 buffers were freed while being dequeued!
+12-26 15:26:07.627 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.2273 ms,mRtCacheCount=9
+12-26 15:26:07.630 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.0972 ms,mRtCacheCount=10
+12-26 15:26:07.633 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.635 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.637 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.642 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.2227 ms,mRtCacheCount=11
+12-26 15:26:07.644 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.645 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.653 V/ImeFocusController(12576): onWindowFocus: com.android.internal.policy.DecorView{96a9dd9 V.E...... R....... 0,0-2800,1260 aid=0}[MainActivity] softInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE
+12-26 15:26:07.655 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.655 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.0994 ms,mRtCacheCount=12
+12-26 15:26:07.655 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+--
+12-26 15:26:07.733 E/BLASTBufferQueue(12576): [VRI[MainActivity,type=1]#5](f:0,a:5) Failed to find matching SurfaceControl in transactionCallback
+12-26 15:26:07.736 E/SurfaceComposerClient(12576): cannot call null callback function, skipping
+12-26 15:26:07.736 E/SurfaceComposerClient(12576): cannot call null callback function, skipping
+12-26 15:26:07.738 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.753 E/BLASTBufferQueue(12576): [VRI[MainActivity,type=1]#5](f:0,a:4) Faking releaseBufferCallback from transactionCompleteCallback 14
+12-26 15:26:07.753 E/BLASTBufferQueue(12576): [VRI[MainActivity,type=1]#5](f:0,a:3) Faking releaseBufferCallback from transactionCompleteCallback 15
+12-26 15:26:07.754 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1782 ms,mRtCacheCount=22
+12-26 15:26:07.754 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.754 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.0510 ms,mRtCacheCount=23
+12-26 15:26:07.754 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.755 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.756 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.2338 ms,mRtCacheCount=24
+12-26 15:26:07.756 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.763 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.776 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.3849 ms,mRtCacheCount=25
+12-26 15:26:07.776 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.777 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.783 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1095 ms,mRtCacheCount=26
+--
+12-26 15:26:07.811 E/MediaCodec(12576): Media Quality Service not found.
+12-26 15:26:07.812 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1645 ms,mRtCacheCount=29
+12-26 15:26:07.812 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.813 D/UtilsExt(12576): getpackName client name com.supervisions.snookermastercn(12576)
+12-26 15:26:07.814 D/MediaCodec(12576): [0xb4000077fd341e10] [c2.mtk.avc.decoder] connectToSurface: surface 0xb40000790cb48a70, mSurface 0x0
+12-26 15:26:07.814 D/SurfaceUtils(12576): connecting to surface 0xb40000790cb48a80, reason connectToSurface
+12-26 15:26:07.814 I/MediaCodec(12576): [c2.mtk.avc.decoder] setting surface generation to 12877850
+12-26 15:26:07.814 D/SurfaceUtils(12576): disconnecting from surface 0xb40000790cb48a80, reason connectToSurface(reconnect)
+12-26 15:26:07.814 D/SurfaceUtils(12576): connecting to surface 0xb40000790cb48a70, reason connectToSurface(reconnect-with-listener)
+12-26 15:26:07.814 D/MediaCodec(12576): [0xb4000077fd341e10] setState: 3
+12-26 15:26:07.814 D/MediaCodec(12576): [c2.mtk.avc.decoder] config set c2 sleep timeout 1500 kC2SleepTimeoutMs=1500
+12-26 15:26:07.815 D/CCodec  (12576): [c2.mtk.avc.decoder] buffers are bound to CCodec for this session
+12-26 15:26:07.815 D/CCodecConfig(12576): no c2 equivalents for log-session-id
+--
+12-26 15:26:07.816 E/snookermastercn(12576): Failed to query component interface for required system resources: 6
+12-26 15:26:07.816 D/MediaCodec(12576): [0xb4000077fd341e10] setState: 4
+12-26 15:26:07.816 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:26:07.816 D/MediaCodec(12576): [0xb4000077fd341e10] setState: 5
+12-26 15:26:07.817 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1142 ms,mRtCacheCount=30
+12-26 15:26:07.817 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.818 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.819 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#105] Created input block pool with allocatorID 16 => poolID 39 - OK (0)
+12-26 15:26:07.819 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#105] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-26 15:26:07.819 D/GraphicsTracker(12576): [DMSRv1] create GraphicsTracker[0xb40000785ca51490]
+12-26 15:26:07.819 D/Codec2Client(12576): GraphicBufferAllocator created
+12-26 15:26:07.819 I/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#105] Created output block pool with allocatorID 18 => poolID 2822 - OK
+12-26 15:26:07.819 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#105] Configured output block pool ids 2822 => OK
+--
+12-26 15:26:07.847 E/MediaCodec(12576): Media Quality Service not found.
+12-26 15:26:07.847 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.847 D/MediaCodec(12576): [0xb4000077fcf66890] setState: 3
+12-26 15:26:07.848 D/CCodec  (12576): [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-26 15:26:07.848 D/CCodecConfig(12576): no c2 equivalents for log-session-id
+12-26 15:26:07.848 D/CCodecConfig(12576): no c2 equivalents for importance
+12-26 15:26:07.848 D/CCodecConfig(12576): no c2 equivalents for flags
+12-26 15:26:07.850 D/CCodecConfig(12576): config failed => CORRUPTED
+12-26 15:26:07.851 D/CCodecConfig(12576): c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-26 15:26:07.851 D/CCodec  (12576): client requested max input size 979, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-26 15:26:07.851 W/CCodec  (12576): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-26 15:26:07.851 D/CCodec  (12576): encoding statistics level = 0
+12-26 15:26:07.851 D/CCodec  (12576): setup formats input: AMessage(what = 0x00000000) = {
+--
+12-26 15:26:07.851 E/snookermastercn(12576): Failed to query component interface for required system resources: 6
+12-26 15:26:07.851 D/MediaCodec(12576): [0xb4000077fcf66890] setState: 4
+12-26 15:26:07.851 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:26:07.851 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1644 ms,mRtCacheCount=35
+12-26 15:26:07.851 D/MediaCodec(12576): [0xb4000077fcf66890] setState: 5
+12-26 15:26:07.851 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.854 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.860 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.3372 ms,mRtCacheCount=36
+12-26 15:26:07.860 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:07.861 I/CCodecBufferChannel(12576): mIsVivoLogEnable = 0
+12-26 15:26:07.862 D/CCodecBufferChannel(12576): [c2.android.aac.decoder#441] Created input block pool with allocatorID 16 => poolID 40 - OK (0)
+12-26 15:26:07.863 I/CCodecBufferChannel(12576): [c2.android.aac.decoder#441] Created output block pool with allocatorID 16 => poolID 1825 - OK
+12-26 15:26:07.863 D/CCodecBufferChannel(12576): [c2.android.aac.decoder#441] Configured output block pool ids 1825 => OK
+--
+12-26 15:26:08.086 E/MediaCodec(12576): Media Quality Service not found.
+12-26 15:26:08.088 D/UtilsExt(12576): getpackName client name com.supervisions.snookermastercn(12576)
+12-26 15:26:08.088 D/MediaCodec(12576): [0xb4000077fd2b3570] [c2.mtk.avc.decoder] connectToSurface: surface 0xb40000790cb55870, mSurface 0x0
+12-26 15:26:08.088 D/SurfaceUtils(12576): connecting to surface 0xb40000790cb55880, reason connectToSurface
+12-26 15:26:08.088 I/MediaCodec(12576): [c2.mtk.avc.decoder] setting surface generation to 12877851
+12-26 15:26:08.088 D/SurfaceUtils(12576): disconnecting from surface 0xb40000790cb55880, reason connectToSurface(reconnect)
+12-26 15:26:08.088 D/SurfaceUtils(12576): connecting to surface 0xb40000790cb55870, reason connectToSurface(reconnect-with-listener)
+12-26 15:26:08.088 D/MediaCodec(12576): [0xb4000077fd2b3570] setState: 3
+12-26 15:26:08.088 D/MediaCodec(12576): [c2.mtk.avc.decoder] config set c2 sleep timeout 1500 kC2SleepTimeoutMs=1500
+12-26 15:26:08.088 D/CCodec  (12576): [c2.mtk.avc.decoder] buffers are bound to CCodec for this session
+12-26 15:26:08.089 D/CCodecConfig(12576): no c2 equivalents for log-session-id
+12-26 15:26:08.089 D/CCodecConfig(12576): no c2 equivalents for importance
+12-26 15:26:08.089 D/CCodecConfig(12576): no c2 equivalents for csd-1
+--
+12-26 15:26:08.090 E/snookermastercn(12576): Failed to query component interface for required system resources: 6
+12-26 15:26:08.090 D/MediaCodec(12576): [0xb4000077fd2b3570] setState: 4
+12-26 15:26:08.090 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:26:08.090 D/MediaCodec(12576): [0xb4000077fd2b3570] setState: 5
+12-26 15:26:08.092 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#971] Created input block pool with allocatorID 16 => poolID 41 - OK (0)
+12-26 15:26:08.092 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#971] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-26 15:26:08.092 D/GraphicsTracker(12576): [DMSRv1] create GraphicsTracker[0xb40000785ca9e470]
+12-26 15:26:08.092 D/Codec2Client(12576): GraphicBufferAllocator created
+12-26 15:26:08.093 I/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#971] Created output block pool with allocatorID 18 => poolID 2823 - OK
+12-26 15:26:08.093 D/CCodecBufferChannel(12576): [c2.mtk.avc.decoder#971] Configured output block pool ids 2823 => OK
+12-26 15:26:08.093 D/CCodecBufferChannel(12576): [0xb40000790cbe1f20] [c2.mtk.avc.decoder#971] start: output->outputDelay 12, output->numSlots 16
+12-26 15:26:08.093 D/GraphicsTracker(12576): new surface in configuration: maxDequeueRequested(0), maxDequeueCommitted(3)
+12-26 15:26:08.093 D/GraphicsTracker(12576): new surface configured with id:54013508714544 gen:12877851 maxDequeue:3
+--
+12-26 15:26:08.107 E/MediaCodec(12576): Media Quality Service not found.
+12-26 15:26:08.107 D/MediaCodec(12576): [0xb4000077fd3612b0] setState: 3
+12-26 15:26:08.107 D/CCodec  (12576): [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-26 15:26:08.107 D/CCodecConfig(12576): no c2 equivalents for log-session-id
+12-26 15:26:08.107 D/CCodecConfig(12576): no c2 equivalents for importance
+12-26 15:26:08.107 D/CCodecConfig(12576): no c2 equivalents for flags
+12-26 15:26:08.107 I/flutter (12576): [DIO] *** Response ***
+12-26 15:26:08.107 I/flutter (12576): [DIO] uri: https://test.supervisions.cn/mp/record/markVideoViewedFromMobile?lang=zh_CN
+12-26 15:26:08.107 I/flutter (12576): [DIO] statusCode: 200
+12-26 15:26:08.107 I/flutter (12576): [DIO] statusMessage: OK
+12-26 15:26:08.107 I/flutter (12576): [DIO] headers:
+12-26 15:26:08.107 I/flutter (12576): [DIO]  connection: keep-alive
+12-26 15:26:08.107 I/flutter (12576): [DIO]  cache-control: no-cache, no-store, max-age=0, must-revalidate
+--
+12-26 15:26:08.109 E/snookermastercn(12576): Failed to query component interface for required system resources: 6
+12-26 15:26:08.109 D/MediaCodec(12576): [0xb4000077fd3612b0] setState: 4
+12-26 15:26:08.109 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:26:08.109 D/MediaCodec(12576): [0xb4000077fd3612b0] setState: 5
+12-26 15:26:08.110 I/CCodecBufferChannel(12576): mIsVivoLogEnable = 0
+12-26 15:26:08.110 D/CCodecBufferChannel(12576): [c2.android.aac.decoder#176] Created input block pool with allocatorID 16 => poolID 42 - OK (0)
+12-26 15:26:08.111 I/CCodecBufferChannel(12576): [c2.android.aac.decoder#176] Created output block pool with allocatorID 16 => poolID 1827 - OK
+12-26 15:26:08.111 D/CCodecBufferChannel(12576): [c2.android.aac.decoder#176] Configured output block pool ids 1827 => OK
+12-26 15:26:08.111 D/CCodecBufferChannel(12576): [0xb40000790cb707c0] [c2.android.aac.decoder#176] start: output->outputDelay 2, output->numSlots 6
+12-26 15:26:08.111 I/CCodecBufferChannel(12576): [0xb40000790cb707c0][c2.android.aac.decoder#176],using arrayMode ouputBuffers for linear outputstream.
+12-26 15:26:08.111 D/CCodecBuffers(12576): [c2.android.aac.decoder#176:1D-Output.Impl[N]] converted 0 buffers to array mode of 6
+12-26 15:26:08.112 D/MediaCodec(12576): [0xb4000077fd3612b0] setState: 6
+12-26 15:26:08.112 D/CCodecBufferChannel(12576): The csd Sample queue
+--
+12-26 15:26:09.326 E/Surface (12576): freeAllBuffers: 1 buffers were freed while being dequeued!
+12-26 15:26:09.331 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1552 ms,mRtCacheCount=42
+12-26 15:26:09.331 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.337 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1559 ms,mRtCacheCount=43
+12-26 15:26:09.337 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.342 V/ImeFocusController(12576): onWindowFocus: com.android.internal.policy.DecorView{96a9dd9 V.E...... R....... 0,0-1260,2800 aid=0}[MainActivity] softInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE
+12-26 15:26:09.344 I/ImeTracker(12576): com.supervisions.snookermastercn:5f290fe8: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 15:26:09.349 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.351 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1194 ms,mRtCacheCount=44
+12-26 15:26:09.351 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.352 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.357 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.358 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1476 ms,mRtCacheCount=45
+--
+12-26 15:26:09.442 E/BLASTBufferQueue(12576): [910ab13 SurfaceView[com.supervisions.snookermastercn/com.supervisions.snookermastercn.MainActivity]#6](f:1,a:5) acquireNextBufferLocked: Can't acquire next buffer. Already acquired max frames 5 max:3 + 2
+12-26 15:26:09.448 E/BLASTBufferQueue(12576): [VRI[MainActivity,type=1]#5](f:0,a:4) Faking releaseBufferCallback from transactionCompleteCallback 48
+12-26 15:26:09.448 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.448 E/BLASTBufferQueue(12576): [910ab13 SurfaceView[com.supervisions.snookermastercn/com.supervisions.snookermastercn.MainActivity]#6](f:0,a:5) Faking releaseBufferCallback from transactionCompleteCallback 2278
+12-26 15:26:09.449 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1185 ms,mRtCacheCount=56
+12-26 15:26:09.449 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.450 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.458 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1191 ms,mRtCacheCount=57
+12-26 15:26:09.458 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.459 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.466 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1192 ms,mRtCacheCount=58
+12-26 15:26:09.466 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.467 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.474 D/HWUI    (12576): VulkanManager::finishFrame,duration=0.1234 ms,mRtCacheCount=59
+12-26 15:26:09.474 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:09.475 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+--
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726067 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726068 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726074 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726076 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726055 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726079 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726083 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726056 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726054 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726059 was not successful 1
+12-26 15:26:09.773 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.773 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726069 was not successful 1
+12-26 15:26:09.774 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.774 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726057 was not successful 1
+12-26 15:26:09.774 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.774 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726062 was not successful 1
+12-26 15:26:09.774 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.774 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726063 was not successful 1
+12-26 15:26:09.774 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.774 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726064 was not successful 1
+12-26 15:26:09.774 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.774 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726058 was not successful 1
+12-26 15:26:09.776 D/MediaCodec(12576): [0xb4000077fd2b3570] setState: 8
+12-26 15:26:09.776 D/MediaCodec(12576): keep callback message for reclaim
+12-26 15:26:09.776 D/MediaCodec(12576): [0xb4000077fd2b3570] setState: 6
+12-26 15:26:09.776 I/CCodecConfig(12576): query failed after returning 19 values (BAD_INDEX)
+12-26 15:26:09.776 I/AudioTrack(12576): flush(1396): 0xb40000790caf35b0 , prior state:STATE_PAUSED, sessionId:25553, calling package is:com.supervisions.snookermastercn
+12-26 15:26:09.776 I/AudioTrack(12576): stop(1396): 0xb40000790caf35b0, prior state:STATE_FLUSHED, packageName: com.supervisions.snookermastercn
+12-26 15:26:09.776 I/PlayerBase(12576): baseStop() piid=11231
+12-26 15:26:09.777 V/PlayerBase(12576): baseRelease() piid=11231 state=4
+12-26 15:26:09.777 D/AudioTrack(12576): ~AudioTrack(1396): 0xb40000790caf35b0
+12-26 15:26:09.777 I/AudioTrack(12576): stop(1396): 0xb40000790caf35b0, prior state:STATE_FLUSHED, packageName: com.supervisions.snookermastercn
+12-26 15:26:09.777 D/AudioTrack(12576): requestExitAndWait start
+--
+12-26 15:26:09.809 E/GraphicsTracker(12576): cannot deallocate due to being stopped
+12-26 15:26:09.809 W/Codec2-GraphicBufferAllocator(12576): deallocate() 54013508726202 was not successful 1
+12-26 15:26:09.810 E/Surface (12576): freeAllBuffers: 1 buffers were freed while being dequeued!
+12-26 15:26:09.810 D/BufferQueueConsumer(12576): [unnamed-12576-37](id:312000000033,api:0,p:-1,c:12576) disconnect
+12-26 15:26:10.182 D/SurfaceComposerClient(12576): Transaction::setDataspace: 142671872
+12-26 15:26:10.869 I/ImeTracker(12576): system_server:e8e4fd47: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 15:26:10.881 D/VRI[MainActivity,type=1](12576): visibilityChanged oldVisibility=true newVisibility=false
+12-26 15:26:10.888 D/BLASTBufferQueue(12576): [910ab13 SurfaceView[com.supervisions.snookermastercn/com.supervisions.snookermastercn.MainActivity]#6](f:0,a:2) destructor()
+12-26 15:26:10.889 D/BufferQueueConsumer(12576): [910ab13 SurfaceView[com.supervisions.snookermastercn/com.supervisions.snookermastercn.MainActivity]#6(BLAST Consumer)6](id:312000000024,api:0,p:-1,c:12576) disconnect
+12-26 15:26:10.890 I/HWUI    (12576): [destroy] CanvasContext will be destroyed.
+12-26 15:26:10.892 D/ViewRootImpl(12576): AppSizeAfterRelayout, size: Point(1260, 2800), rotation: ROTATION_0
+12-26 15:26:10.892 D/BLASTBufferQueue(12576): [VRI[MainActivity,type=1]#5](f:0,a:2) destructor()
+12-26 15:26:10.892 D/BufferQueueConsumer(12576): [VRI[MainActivity,type=1]#5(BLAST Consumer)5](id:312000000023,api:0,p:-1,c:12576) disconnect
+12-26 15:26:10.893 I/HWUI    (12576): [setStopped] CanvasContext will be destroyed.
+12-26 15:26:10.959 V/ActivityThread(12576): updateVmProcessStateForGc sceneId =1001 state=-2080374784
